@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seguir siendo su casa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,600;1,7..72,300;1,7..72,400&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Concepto: un libro de bolsillo. Una sola columna de lectura, alineada a la izquierda.
+   Siete capítulos; cada uno se lee y se practica enseguida. Repaso al día siguiente y prueba final mezclada.
+   Lo único llamativo: la cifra grande al abrir cada capítulo. Todo lo demás, callado. */
+:root{
+  --paper:#F1F2EE;
+  --ink:#23262A;
+  --soft:#62676B;
+  --rule:#D7D9D2;
+  --pen:#2F4A7A;
+  --pen-ink:#FFFFFF;
+  --ok-bg:#E6EEE4; --ok:#2F5E33;
+  --no-bg:#F6E4E3; --no:#8E2E2B;
+  --f-book:"Literata", Georgia, "Times New Roman", serif;
+  --f-ui:"Atkinson Hyperlegible", "Segoe UI", Verdana, sans-serif;
+  --measure:33rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#17191C; --ink:#E4E2DC; --soft:#A2A5A6; --rule:#30343A; --pen:#A9BCE3; --pen-ink:#15192A;
+    --ok-bg:#1F3022; --ok:#9CCB9F; --no-bg:#3A2321; --no:#EBA19D; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#17191C; --ink:#E4E2DC; --soft:#A2A5A6; --rule:#30343A; --pen:#A9BCE3; --pen-ink:#15192A;
+  --ok-bg:#1F3022; --ok:#9CCB9F; --no-bg:#3A2321; --no:#EBA19D; color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--f-book); font-size:20px; line-height:1.7; font-optical-sizing:auto}
+main{padding-left:max(20px, env(safe-area-inset-left,0px)); padding-right:max(20px, env(safe-area-inset-right,0px))}
+.page{max-width:var(--measure); margin:0 auto; padding-block:28px 96px}
+.page[hidden]{display:none!important}
+h1,h2,h3{font-weight:400; line-height:1.15; letter-spacing:-0.015em; text-wrap:balance; margin:0}
+p{margin:0}
+p + p{margin-top:1em}
+a{color:var(--pen); text-underline-offset:3px}
+button{font:inherit; color:inherit}
+:focus-visible{outline:3px solid var(--pen); outline-offset:4px; border-radius:4px}
+[tabindex="-1"]:focus{outline:none}
+
+.runhead{display:flex; justify-content:space-between; align-items:baseline; gap:16px; font-family:var(--f-ui); font-size:.8rem; color:var(--soft); padding-bottom:12px; border-bottom:1px solid var(--rule)}
+.runhead button{background:none; border:0; padding:10px 0; cursor:pointer; color:var(--pen); font-family:var(--f-ui); font-size:.85rem; text-decoration:underline; text-underline-offset:3px}
+
+.cover{padding-top:12vh; padding-bottom:48px}
+.cover h1{font-size:clamp(2.6rem, 10vw, 3.6rem); font-weight:300; letter-spacing:-0.03em}
+.cover .sub{font-style:italic; color:var(--soft); font-size:1.15rem; margin-top:18px; max-width:26rem}
+.cover .how{margin-top:40px}
+.actions{display:flex; flex-wrap:wrap; gap:14px 24px; align-items:center; margin-top:36px}
+
+.btn{display:inline-flex; align-items:center; justify-content:center; min-height:54px; padding:12px 26px; border-radius:6px; border:0; background:var(--pen); color:var(--pen-ink); font-family:var(--f-ui); font-size:1rem; font-weight:700; cursor:pointer; text-align:center}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.98)}
+.link{background:none; border:0; padding:12px 0; color:var(--pen); font-family:var(--f-ui); font-size:1rem; text-decoration:underline; text-underline-offset:4px; cursor:pointer; min-height:48px; text-align:left}
+
+.contents{margin-top:24px}
+.contents h2{font-size:1.5rem; margin-bottom:8px}
+.part{font-style:italic; color:var(--soft); margin-top:32px; margin-bottom:4px; font-size:1rem}
+.toc{list-style:none; margin:0; padding:0}
+.toc button{display:flex; align-items:baseline; gap:12px; width:100%; background:none; border:0; padding:12px 0; cursor:pointer; text-align:left; font-family:var(--f-book); font-size:1.05rem; line-height:1.4}
+.toc .n{width:1.6em; flex:none; color:var(--pen); font-variant-numeric:oldstyle-nums}
+.toc .t{flex:0 1 auto}
+.toc .lead{flex:1 1 auto; border-bottom:1px dotted var(--rule); min-width:16px; transform:translateY(-5px)}
+.toc .s{flex:none; font-family:var(--f-ui); font-size:.78rem; color:var(--soft)}
+.toc .s.ok{color:var(--ok)}
+.toc button:hover .t{text-decoration:underline; text-underline-offset:3px}
+
+.opener{padding-top:9vh; padding-bottom:36px}
+.numeral{font-size:clamp(6rem, 26vw, 9rem); font-weight:300; line-height:.85; color:var(--pen); font-variant-numeric:oldstyle-nums; letter-spacing:-0.04em}
+.opener h2{font-size:clamp(2rem, 7vw, 2.6rem); margin-top:20px}
+.epigraph{font-style:italic; color:var(--soft); margin-top:16px; font-size:1.05rem}
+
+.text:not(.nodc) > p:first-child::first-letter{float:left; font-size:3.5em; line-height:.82; padding:6px 10px 0 0; color:var(--pen); font-weight:300}
+.text h3{font-size:1.35rem; font-weight:600; margin-top:2.2em; margin-bottom:.6em; letter-spacing:-0.01em}
+.text h4{font-size:1.1rem; font-weight:600; font-style:italic; margin:1.8em 0 .4em}
+.text ul, .text ol{margin:1em 0 0; padding-left:1.2em}
+.text li + li{margin-top:.5em}
+.text p + ul, .text p + ol{margin-top:.8em}
+.text ul + p, .text ol + p{margin-top:1em}
+
+.ex-pair{margin:1.6em 0; padding-left:20px; border-left:2px solid var(--rule)}
+.ex-pair p + p{margin-top:.5em}
+.ex-pair .was, .ex-pair .now, .ex-pair .why{font-style:italic}
+.ex-pair .was{color:var(--soft)}
+.ex-pair .was::before{content:"En vez de: "; font-style:normal; font-family:var(--f-ui); font-size:.8rem}
+.ex-pair .now::before{content:"Prueba: "; font-style:normal; font-family:var(--f-ui); font-size:.8rem; color:var(--pen)}
+.ex-pair .why{font-style:normal; font-size:.95rem; color:var(--soft)}
+.ex-pair .heard{font-size:.95rem}
+.ex-pair .heard::before{content:"Lo que el otro escucha: "; font-family:var(--f-ui); font-size:.8rem; color:var(--no)}
+.say{margin:1.4em 0; padding-left:20px; border-left:2px solid var(--pen); font-style:italic}
+
+.break{text-align:center; color:var(--soft); letter-spacing:.6em; margin:2.4em 0; font-size:1rem}
+.keep{margin:3em 0 0; padding:1.6em 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); text-align:center}
+.keep span{display:block; font-family:var(--f-ui); font-size:.8rem; color:var(--soft); margin-bottom:10px}
+.keep p{font-size:1.3rem; font-style:italic; line-height:1.45}
+.aside{margin-top:1.6em; font-size:.95rem; color:var(--soft)}
+
+.endnav{margin-top:56px; display:flex; flex-direction:column; align-items:flex-start; gap:6px}
+
+.pr-meta{font-family:var(--f-ui); font-size:.85rem; color:var(--soft); margin-top:40px}
+.dots{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+.dots i{width:22px; height:4px; border-radius:2px; background:var(--rule)}
+.dots i.on{background:var(--pen)}
+.pr-q{font-size:1.45rem; line-height:1.35; margin-top:28px}
+.pr-ctx{font-style:italic; margin-top:18px; padding-left:18px; border-left:2px solid var(--rule)}
+.opts{list-style:none; margin:28px 0 0; padding:0; border-top:1px solid var(--rule)}
+.opts li{border-bottom:1px solid var(--rule)}
+.opt{display:flex; gap:16px; align-items:flex-start; width:100%; background:none; border:0; padding:18px 4px; text-align:left; cursor:pointer; font-family:var(--f-book); font-size:1.05rem; line-height:1.5}
+.opt .c{flex:none; width:24px; height:24px; border:2px solid var(--soft); border-radius:50%; margin-top:3px; display:grid; place-items:center}
+.opt .c svg{width:14px; height:14px; display:none}
+.opt:hover .c{border-color:var(--pen)}
+.opt.right{background:var(--ok-bg)}
+.opt.right .c{border-color:var(--ok); background:var(--ok); color:var(--paper)}
+.opt.right .c .y{display:block}
+.opt.wrong{background:var(--no-bg)}
+.opt.wrong .c{border-color:var(--no); color:var(--no)}
+.opt.wrong .c .x{display:block}
+.opt[disabled]{cursor:default}
+.fb{margin-top:20px; font-size:1.02rem}
+.fb b{font-family:var(--f-ui); font-size:.9rem; display:block; margin-bottom:2px}
+.fb.good b{color:var(--ok)}
+.fb.bad b{color:var(--no)}
+.pr-next{margin-top:32px; display:flex; gap:24px; align-items:center; flex-wrap:wrap}
+
+label.pl{display:block; font-size:1.3rem; line-height:1.4; margin-top:28px}
+.hint{color:var(--soft); font-style:italic; margin-top:10px; font-size:1rem}
+.lined{display:block; width:100%; margin-top:20px; min-height:12rem; resize:vertical; border:0; border-top:1px solid var(--rule); background:transparent;
+  background-image:repeating-linear-gradient(to bottom, transparent 0, transparent calc(2.1rem - 1px), var(--rule) calc(2.1rem - 1px), var(--rule) 2.1rem);
+  background-attachment:local; line-height:2.1rem; padding:0 2px; font-family:var(--f-book); font-style:italic; font-size:1.05rem; color:var(--ink)}
+.lined:focus{outline:none; border-top-color:var(--pen)}
+.lined.short{min-height:4.2rem; margin-top:10px}
+.saved{font-family:var(--f-ui); font-size:.8rem; color:var(--soft); min-height:1.4em; margin-top:6px}
+details.model{margin-top:18px}
+details.model summary{cursor:pointer; color:var(--pen); font-family:var(--f-ui); font-size:.95rem; min-height:44px; display:flex; align-items:center}
+details.model p{font-style:italic; margin-top:6px}
+.build .step-l{font-family:var(--f-ui); font-size:.9rem; font-weight:700; margin-top:26px; display:block}
+.build .step-l small{font-weight:400; color:var(--soft); display:block; font-size:.85rem}
+.assembled{margin-top:28px; padding:20px 0 0; border-top:1px solid var(--rule); font-style:italic; font-size:1.2rem; line-height:1.5}
+.assembled .ph{color:var(--soft); font-size:1rem}
+
+.scene-line{margin-top:22px; font-size:1.15rem; line-height:1.55}
+.said{margin-top:14px; padding-left:18px; border-left:2px solid var(--pen); font-style:italic; color:var(--soft)}
+
+.entry{padding:20px 0; border-bottom:1px solid var(--rule)}
+.entry h4{margin:0 0 6px; font-family:var(--f-ui); font-size:.85rem; font-weight:400; color:var(--soft)}
+.entry p{font-style:italic; white-space:pre-wrap}
+.check{display:flex; gap:14px; align-items:flex-start; padding:12px 0; border-bottom:1px solid var(--rule); cursor:pointer; line-height:1.5}
+.check input{width:22px; height:22px; accent-color:var(--pen); flex:none; margin-top:4px}
+
+.notes p{font-size:.95rem}
+.notes a{word-break:break-word}
+.toast{position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); background:var(--ink); color:var(--paper); padding:12px 20px; border-radius:6px; font-family:var(--f-ui); font-size:.92rem; z-index:40; max-width:calc(100% - 40px)}
+
+@media (max-width:480px){ body{font-size:19px} .opener{padding-top:6vh} .cover{padding-top:8vh} }
+@media (prefers-reduced-motion: reduce){ *{transition:none!important; animation:none!important} }
+
+.gen-sit{font-family:var(--f-book); font-size:1.3rem; line-height:1.45; margin:.6em 0 1em}
+.mine{margin:0 0 1.6em; padding:14px 0 14px 20px; border-left:2px solid var(--pen); white-space:pre-wrap; font-style:italic}
+.mine span{display:block; font-style:normal; font-size:.85rem; color:var(--soft); margin-bottom:4px}
+.opt .ot{display:flex; flex-direction:column; gap:8px; min-width:0}
+.opt.chosen{box-shadow:inset 0 0 0 2px var(--pen)}
+.opt:disabled{cursor:default; opacity:1}
+.heard-line{font-size:.92rem; line-height:1.45; color:var(--soft); font-style:italic}
+.heard-line.good{color:var(--ok)}
+.alts-h{font-family:var(--f-ui); font-weight:700; font-size:1rem; margin:2em 0 .2em}
+.opt.chosen .c{background:var(--pen); border-color:var(--pen)}
+.saveWarn{max-width:var(--measure); margin:16px auto 0; padding:12px 16px; border-left:3px solid var(--no); background:var(--no-bg); font-family:var(--f-ui); font-size:.95rem; line-height:1.45}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="y" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+</svg>
+
+<main>
+<p class="saveWarn" id="saveWarn" hidden>Este navegador no está guardando tu avance. Ábrelo desde Chrome o Safari (no desde WhatsApp) para que lo que escribas quede guardado.</p>
+
+<!-- ===================== PORTADA E ÍNDICE ===================== -->
+<section class="page" id="v-inicio" data-view="inicio">
+  <div class="cover">
+    <h1>Seguir siendo su casa</h1>
+    <p class="sub">Un pequeño libro para hablarle a un hijo que creció, cambió y eligió quién es. Sin cobrarle, sin compararlo con el que fue y sin dejar de ser su lugar seguro.</p>
+    <div class="how">
+      <p>Son siete capítulos cortos. Cada uno se lee y se practica enseguida, mientras está fresco. Lo ideal es uno por día: al día siguiente empiezas con una pregunta corta de repaso, y recién entonces lees el capítulo nuevo. Al final hay una prueba con situaciones de todos los capítulos mezcladas.</p>
+      <p>En las prácticas, antes de mostrarte otras formas de decir algo, te pido que pienses qué dirías tú. Así se aprende mucho más que leyendo la respuesta.</p>
+      <p>El libro habla de «tu hijo», pero todo vale igual para una hija. Lo que escribas queda guardado solo en este teléfono. Nadie más lo ve.</p>
+    </div>
+    <div class="actions">
+      <button class="btn" type="button" id="startBtn">Empezar</button>
+      <button class="link" type="button" data-go="practica">Ir a la práctica</button>
+    </div>
+  </div>
+
+  <div class="contents">
+    <h2>Índice</h2>
+    <p class="part">Capítulos</p>
+    <ol class="toc" id="tocRead"></ol>
+    <p class="part">Prácticas</p>
+    <ol class="toc" id="tocPractice"></ol>
+    <p class="part">Al final</p>
+    <ol class="toc">
+      <li><button type="button" data-go="cuaderno"><span class="n"></span><span class="t">Mi cuaderno</span><span class="lead"></span></button></li>
+      <li><button type="button" data-go="notas"><span class="n"></span><span class="t">Notas y bibliografía</span><span class="lead"></span></button></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== CAPÍTULO 1 ===================== -->
+<section class="page" id="v-c1" data-view="c1" hidden>
+  <div class="runhead"><span>Lectura</span><button type="button" data-go="inicio">Índice</button></div>
+  <header class="opener">
+    <div class="numeral" aria-hidden="true">1</div>
+    <h2>Qué quiero lograr cuando le hablo</h2>
+    <p class="epigraph">Hay conversaciones que buscan tener razón y otras que buscan seguir juntos.</p>
+  </header>
+  <div class="text">
+    <p>Tu hijo llega de visita después de varias semanas. Lo primero que te sale es: «Ah, te acordaste de que tienes mamá». Lo dices medio en broma, pero no es broma. Lo extrañaste, te dolió, y la frase salió sola.</p>
+    <p>Él no escucha que lo extrañaste. Escucha que llegó debiendo. Y alguien que llega debiendo se queda menos rato y vuelve menos seguido.</p>
+    <p>Todo lo que le decimos a un hijo lleva una intención, aunque no la pensemos. A veces queremos contarle algo, entenderlo o resolver algo juntos. Pero cuando estamos dolidas se cuelan otras: sentirnos valoradas, que reconozca todo lo que hicimos, que se arrepienta, tener la razón.</p>
+    <p>Esas intenciones son muy humanas. No te hacen mala madre. Pero casi nunca consiguen lo que de verdad quieres, que suele ser tenerlo cerca y llevarse bien.</p>
+
+    <h3>¿Quiero llevarme bien, o quiero sentirme bien?</h3>
+    <p>Esta es la pregunta más útil del libro. Antes de hablarle, pregúntate si lo que vas a decir busca mejorar la relación o busca que tú te sientas mejor en ese momento: desahogada, con la razón, reconocida.</p>
+    <div class="ex-pair"><p class="was">«Ya, si tú siempre tienes la razón.»</p><p class="heard">No vale la pena conversar contigo.</p></div>
+    <div class="ex-pair"><p class="was">«Algún día vas a entender todo lo que hice por ti.»</p><p class="heard">Me debes, y algún día me lo vas a pagar.</p></div>
+    <div class="ex-pair"><p class="was">«Haz lo que quieras, total ya no me pides opinión.»</p><p class="heard">Te castigo con mi distancia por no consultarme.</p></div>
+
+    <h3>Ya no es un niño</h3>
+    <p>Durante años tu trabajo fue guiarlo, decidir por él y ponerle reglas. Era lo que correspondía. Pero ese trabajo termina. Un hijo adulto no es tuyo en el sentido de que te pertenezca. No lo puedes moldear, y ya no te toca darle permiso ni prohibirle cosas sobre su propia vida.</p>
+    <p>Eso no significa que dejes de importar. Significa que tu lugar cambia: de quien dirige a quien acompaña. Y a quien acompaña se le busca por gusto, no por obligación.</p>
+    <p>Joshua Coleman, un psicólogo que lleva décadas trabajando con padres e hijos adultos que se distanciaron, observa algo que se repite: padres e hijos miran el mismo pasado y el mismo presente con ojos muy distintos. Su consejo para los padres que quieren acercarse es simple y difícil: dejar de intentar ganar la discusión, y escuchar.</p>
+
+    <h3>Tres preguntas antes de hablarle</h3>
+    <ol>
+      <li>¿Qué quiero que sienta él cuando terminemos de hablar?</li>
+      <li>¿Quiero llevarme bien con él, o quiero sentirme bien yo?</li>
+      <li>¿Le estoy hablando al adulto que es, o al niño que fue?</li>
+    </ol>
+
+    <div class="ex-pair"><p class="was">«Ah, te acordaste de que tienes mamá.»</p><p class="now">«¡Qué bueno verte! Te eché de menos.»</p></div>
+    <div class="ex-pair"><p class="was">«Haz lo que quieras, total ya no me pides opinión.»</p><p class="now">«Es tu decisión. Si algún día quieres saber qué pienso, me encantaría que me preguntaras.»</p></div>
+
+    <div class="keep"><span>Para recordar</span><p>¿Quiero llevarme bien con él, o quiero sentirme bien yo con lo que le digo?</p></div>
+  </div>
+  <nav class="endnav"><button class="btn" type="button" data-go="p1" data-read="1">Practicar este capítulo</button><button class="link" type="button" data-go="inicio">Volver al índice</button></nav>
+</section>
+
+<!-- ===================== CAPÍTULO 2 ===================== -->
+<section class="page" id="v-c2" data-view="c2" hidden>
+  <div class="runhead"><span>Lectura</span><button type="button" data-go="inicio">Índice</button></div>
+  <header class="opener">
+    <div class="numeral" aria-hidden="true">2</div>
+    <h2>«Antes eras…»</h2>
+    <p class="epigraph">Compararlo con el que fue le dice que el de hoy te gusta menos.</p>
+  </header>
+  <div class="text nodc">
+    <p>«Antes eras tan cariñoso.» «Antes conversábamos más.» «Antes no eras así de desordenado.» Son frases que casi todas las madres han dicho alguna vez. Salen de la nostalgia, y la nostalgia es amor.</p>
+    <p>Pero quien las escucha no oye amor. Oye una comparación, y en esa comparación pierde. El mensaje que le llega es: la persona que eres hoy me gusta menos que la que eras.</p>
+
+    <h3>Lo que es propio de la edad</h3>
+    <p>Entre los dieciocho y los treinta años casi todo el mundo cambia mucho. El psicólogo Jeffrey Arnett estudió esta etapa y la llamó <em>adultez emergente</em>. Observó que es la edad en que más se explora quién se es, la más inestable en trabajo, amor y lugar donde se vive, y una etapa muy centrada en uno mismo.</p>
+    <p>Por eso muchas cosas que molestan (el desorden, el aislamiento, los cambios de humor, las ganas de irse) son propias de esa edad. Le pasan a casi cualquier joven. No hay que buscarles una causa especial, y menos usarlas como prueba de que algo anda mal en él.</p>
+
+    <h3>El pasado como arma</h3>
+    <p>Hay una forma más dura de lo mismo: sacarle lo que hizo de chico. «Siempre fuiste mentiroso, desde los diez años.» «Ya de niño hacías lo mismo.» Esas frases no hablan de un hecho. Le ponen una etiqueta que no se puede sacar, como si las personas no crecieran.</p>
+    <div class="ex-pair"><p class="was">«Tú siempre has sido así.»</p><p class="heard">No vas a cambiar nunca, y no te voy a dar la oportunidad.</p></div>
+    <div class="ex-pair"><p class="was">«Antes conversábamos más.»</p><p class="heard">Me estás fallando.</p></div>
+    <div class="ex-pair"><p class="was">«Antes no eras así de desordenado.»</p><p class="heard">Algo malo te pasó, y se nota.</p></div>
+
+    <h3>Hablar del presente</h3>
+    <p>Si algo de hoy te molesta, habla de eso, de hoy, y de lo que necesitas tú. Si extrañas algo del pasado, ofrécelo como invitación y no como reproche.</p>
+    <div class="ex-pair"><p class="was">«Antes conversábamos más.»</p><p class="now">«Me gusta mucho cuando conversamos. ¿Te tinca que almorcemos juntos el domingo?»</p></div>
+    <div class="ex-pair"><p class="was">«Antes no eras así de desordenado.»</p><p class="now">«Necesito que la cocina quede limpia después de usarla. ¿Cómo lo podemos hacer?»</p></div>
+
+    <div class="keep"><span>Para recordar</span><p>Le hablo a la persona que es hoy, no a la que fue.</p></div>
+  </div>
+  <nav class="endnav"><button class="btn" type="button" data-go="p2" data-read="2">Practicar este capítulo</button><button class="link" type="button" data-go="c1">Volver al capítulo 1</button></nav>
+</section>
+
+<!-- ===================== CAPÍTULO 3 ===================== -->
+<section class="page" id="v-c3" data-view="c3" hidden>
+  <div class="runhead"><span>Lectura</span><button type="button" data-go="inicio">Índice</button></div>
+  <header class="opener">
+    <div class="numeral" aria-hidden="true">3</div>
+    <h2>Quién es hoy</h2>
+    <p class="epigraph">No necesitas entenderlo todo para respetarlo.</p>
+  </header>
+  <div class="text">
+    <p>A veces un hijo nos cuenta algo de sí mismo que no esperábamos. Que es gay. Que es trans. Que no va a seguir la carrera, la religión o el camino que imaginamos. Para muchas madres es un remezón, y es normal que lo sea.</p>
+    <p>Lo que pase después de ese momento importa mucho, y está muy estudiado.</p>
+
+    <h3>Lo que dice la investigación</h3>
+    <p>El Family Acceptance Project, de la Universidad Estatal de San Francisco, lleva años estudiando a familias de jóvenes que son gays, lesbianas, bisexuales o trans. Encontraron que los jóvenes muy rechazados por su familia tienen más de ocho veces más probabilidad de intentar suicidarse, y muchos más síntomas de depresión, que los que se sienten aceptados.</p>
+    <p>Lo más importante de ese trabajo es otra cosa: casi todos los padres que rechazan creen que están protegiendo a su hijo. No lo hacen por maldad. Por eso el cambio empieza por saber qué conductas hacen daño, aunque vengan del cariño.</p>
+    <p>Algunas de las que identificaron: no dejarlo hablar del tema, decirle que avergüenza a la familia, culpar a su identidad de lo que le pasa. Y algunas de las que protegen: hablarle con respeto, recibir a sus amigos o a su pareja, defenderlo cuando otros lo tratan mal, y usar su nombre.</p>
+    <p>Sobre el nombre hay un estudio concreto. Investigadores de la Universidad de Texas (Russell y colegas, 2018) encontraron que los jóvenes trans que pueden usar el nombre que eligieron en más lugares de su vida (la casa, los estudios, el trabajo, los amigos) tienen menos depresión y menos pensamientos suicidas.</p>
+
+    <h3>La forma más escondida: culpar a quién es</h3>
+    <p>La forma de rechazo que menos se nota es atribuir todo lo que molesta a su identidad. Que está desordenado, que se aísla, que contesta mal: «desde que te pasó esto, estás así».</p>
+    <div class="ex-pair"><p class="was">«Desde que empezaste con esto, eres otra persona.»</p><p class="heard">Lo que eres es un problema, y todo lo malo viene de ahí.</p></div>
+    <div class="ex-pair"><p class="was">«Yo te voy a querer igual, pero no me pidas que lo entienda.»</p><p class="heard">Te quiero a pesar de quién eres.</p></div>
+    <div class="ex-pair"><p class="was">Usar su nombre anterior delante de la familia, «porque se me sale».</p><p class="heard">Para mí, tú no eres quien dices ser.</p></div>
+
+    <h3>Tu duelo es real, pero es tuyo</h3>
+    <p>Es normal sentir que te despides de una imagen que tenías de tu hijo, y que eso duela. Ese dolor merece espacio. Pero el espacio no es él: conversarlo con otras madres y padres que han pasado por lo mismo, con amigas de confianza o con un profesional te va a ayudar mucho más, y a él no le pesa.</p>
+    <p>Si se te escapa el nombre anterior, no pasa nada grave. Te corriges y sigues, sin drama y sin explicaciones largas. Lo que hiere no es el error, es insistir en él.</p>
+
+    <div class="keep"><span>Para recordar</span><p>Si algo me molesta, hablo de eso. No de quién es.</p></div>
+  </div>
+  <nav class="endnav"><button class="btn" type="button" data-go="p3" data-read="3">Practicar este capítulo</button><button class="link" type="button" data-go="c2">Volver al capítulo 2</button></nav>
+</section>
+
+<!-- ===================== CAPÍTULO 4 ===================== -->
+<section class="page" id="v-c4" data-view="c4" hidden>
+  <div class="runhead"><span>Lectura</span><button type="button" data-go="inicio">Índice</button></div>
+  <header class="opener">
+    <div class="numeral" aria-hidden="true">4</div>
+    <h2>Lo que se saca en cara</h2>
+    <p class="epigraph">El amor que se cobra deja de sentirse como amor.</p>
+  </header>
+  <div class="text nodc">
+    <p>«Con todo lo que hice por ti.» «Yo dejé todo por ustedes.» «Nadie te va a querer como yo.» Son frases que dicen algo verdadero: hubo sacrificio, hubo años de entrega. Pero dichas así, convierten lo que se dio en una deuda.</p>
+    <p>Quien recibe esa frase siente culpa, y la culpa no acerca. Puede que el hijo haga lo que se le pide, pero lo hace para pagar, no porque quiera. Y la próxima vez llama menos.</p>
+
+    <h3>La culpa como forma de mover al otro</h3>
+    <p>Los especialistas llaman <em>culpa inducida</em> a usar la culpa para que el otro haga lo que uno quiere. No siempre es manipulación calculada: muchas veces es la única forma que aprendimos de pedir. Pero el efecto es el mismo. Por fuera parece cariño; por dentro, el otro siente que le están pasando la cuenta.</p>
+    <div class="ex-pair"><p class="was">«No te preocupes por mí, si yo me las arreglo sola, como siempre.»</p><p class="heard">Me tienes abandonada, y deberías sentirte mal.</p></div>
+    <div class="ex-pair"><p class="was">«Ya no me necesitas, ¿no?»</p><p class="heard">Crecer es traicionarme.</p></div>
+    <div class="ex-pair"><p class="was">«Para esto me sacrifiqué tantos años.»</p><p class="heard">Tu vida es una mala devolución de mi inversión.</p></div>
+
+    <h3>Cuando la víctima cambia de lugar</h3>
+    <p>Hay otra forma, más difícil de ver. Tu hijo te dice algo que le dolió, y tú respondes: «¿Y por qué me hablas así?», o «Ahora resulta que fui una pésima madre». De pronto, la que está dolida eres tú, y él termina consolándote o pidiendo perdón por haber hablado.</p>
+    <p>A veces el tono de un hijo sí es duro, y se puede decir. Pero si cada vez que él trae un dolor la conversación termina en el tuyo, aprende que contigo no se puede hablar.</p>
+
+    <h3>Lo que hay debajo</h3>
+    <p>Detrás de casi todas estas frases hay una necesidad legítima: sentir que lo que diste tuvo valor, que importas, que no te olvidan. Esa necesidad se puede decir de frente. Lo que no se puede es exigir el reconocimiento: el que se exige no llena.</p>
+    <div class="ex-pair"><p class="was">«Con todo lo que hice por ti.»</p><p class="now">«A veces necesito sentir que lo que viví contigo tuvo valor para ti. Me haría bien escucharlo, si te nace.»</p></div>
+    <div class="ex-pair"><p class="was">«¿Y por qué me hablas así?»</p><p class="now">«Me cuesta escucharlo, pero quiero entender. ¿Qué fue lo que te dolió?»</p></div>
+
+    <div class="keep"><span>Para recordar</span><p>Lo que di, lo di. No lo cobro.</p></div>
+  </div>
+  <nav class="endnav"><button class="btn" type="button" data-go="p4" data-read="4">Practicar este capítulo</button><button class="link" type="button" data-go="c3">Volver al capítulo 3</button></nav>
+</section>
+
+<!-- ===================== CAPÍTULO 5 ===================== -->
+<section class="page" id="v-c5" data-view="c5" hidden>
+  <div class="runhead"><span>Lectura</span><button type="button" data-go="inicio">Índice</button></div>
+  <header class="opener">
+    <div class="numeral" aria-hidden="true">5</div>
+    <h2>Dos memorias de una misma historia</h2>
+    <p class="epigraph">Su recuerdo y el tuyo pueden ser verdad al mismo tiempo.</p>
+  </header>
+  <div class="text">
+    <p>Un día tu hijo te dice: «Cuando era chico, me sentía solo». Y tú sabes que estuviste. Trabajabas, hacías lo que podías, había épocas difíciles. Lo primero que sale es defenderte: «Eso no fue así. Yo siempre estuve».</p>
+    <p>Las dos cosas pueden ser ciertas. Tú estuviste como pudiste, y él, a esa edad, se sintió solo. Un niño no ve el esfuerzo, las cuentas ni los turnos. Ve si estás o no estás en ese momento, y lo vive con la cabeza de un niño.</p>
+
+    <h3>No es un juicio, es un recuerdo</h3>
+    <p>Cuando un hijo adulto cuenta cómo vivió algo, casi nunca busca una sentencia. Busca que lo escuchen. Coleman lo dice claro: no intentes demostrar que tu versión es la correcta. Escucha.</p>
+    <p>Escuchar no es aceptar que fuiste mala madre. Es reconocer que él lo vivió así, aunque tú lo recuerdes distinto.</p>
+    <div class="ex-pair"><p class="was">«Tú eras muy chico para acordarte.»</p><p class="heard">Lo que sentiste no cuenta.</p></div>
+    <div class="ex-pair"><p class="was">«Yo estuve ahí. Eres un malagradecido.»</p><p class="heard">Si me cuentas tu dolor, te ataco.</p></div>
+    <div class="ex-pair"><p class="was">«Bueno, perdón por no ser perfecta.»</p><p class="heard">No me hagas sentir mal. Mejor no hablemos.</p></div>
+
+    <h3>Cargas que no son de un niño</h3>
+    <p>A veces, en épocas difíciles, los adultos les cargamos a los niños cosas que no les corresponden: que nos cuiden, que tomen partido, o que sientan que nos abandonaron cuando no tenían cómo decidir nada. Si algo de eso pasó, un hijo adulto lo puede recordar con mucho dolor. Reconocerlo, aunque haya pasado hace mucho, alivia más que cualquier explicación.</p>
+
+    <h3>Reconocer sin defenderse</h3>
+    <div class="ex-pair"><p class="was">«Eso no fue así. Yo siempre estuve.»</p><p class="now">«No sabía que lo habías vivido así. Me duele. Cuéntame más.»</p></div>
+    <div class="ex-pair"><p class="was">«Hice lo que pude, ¿qué más querías?»</p><p class="now">«Hice lo que pude, y entiendo que a ti no te alcanzó. Lo siento.»</p></div>
+
+    <div class="keep"><span>Para recordar</span><p>Su recuerdo y el mío pueden ser verdad al mismo tiempo.</p></div>
+  </div>
+  <nav class="endnav"><button class="btn" type="button" data-go="p5" data-read="5">Practicar este capítulo</button><button class="link" type="button" data-go="c4">Volver al capítulo 4</button></nav>
+</section>
+
+<!-- ===================== CAPÍTULO 6 ===================== -->
+<section class="page" id="v-c6" data-view="c6" hidden>
+  <div class="runhead"><span>Lectura</span><button type="button" data-go="inicio">Índice</button></div>
+  <header class="opener">
+    <div class="numeral" aria-hidden="true">6</div>
+    <h2>Su espacio, sus cosas, la casa</h2>
+    <p class="epigraph">En tu casa puedes pedir acuerdos. Su vida es suya.</p>
+  </header>
+  <div class="text">
+    <p>Tu hijo se fue de la casa y dejó cosas: ropa, libros, peluches de cuando era chico. Pasan los meses y te preguntas para qué los guardas. «Si los dejó, es porque no le importan.»</p>
+    <p>Esa frase parece lógica, pero es una lectura, no un hecho. Muchas veces las cosas se quedan justamente porque esa casa sigue siendo un poco suya. Sacarlas sin preguntar, o amenazar con botarlas, le dice otra cosa: aquí ya no tienes lugar.</p>
+
+    <h3>Preguntar antes de tocar</h3>
+    <p>Si necesitas el espacio, pídelo con tiempo y deja que él decida qué hacer con sus cosas.</p>
+    <div class="ex-pair"><p class="was">«Te saqué todo a unas cajas. Si no lo vienes a buscar, lo boto.»</p><p class="heard">Te fuiste, y ahora te castigo.</p></div>
+    <div class="ex-pair"><p class="was">«Te saqué todo a unas cajas. Si no lo vienes a buscar, lo boto.»</p><p class="now">«Me gustaría usar tu pieza para otra cosa. ¿Cuándo podrías venir a ver qué quieres llevarte y qué guardamos?»</p></div>
+
+    <h3>Vivir juntos entre adultos</h3>
+    <p>Si tu hijo vive contigo, es razonable pedirle colaboración. Lo que cambia es la forma. Ya no es una regla de mamá a niño, es un acuerdo entre dos adultos que comparten una casa. Los dos están cansados, los dos tienen derecho a descansar, y los dos tienen que mantener el orden.</p>
+    <div class="ex-pair"><p class="was">«Mientras vivas en mi casa, se hace lo que yo digo.»</p><p class="heard">Aquí no eres un adulto.</p></div>
+    <div class="ex-pair"><p class="was">«Mientras vivas en mi casa, se hace lo que yo digo.»</p><p class="now">«Vivimos dos adultos acá, y los dos llegamos cansados. Necesito que acordemos cómo mantener la casa en orden. ¿Qué te acomoda a ti?»</p></div>
+
+    <h3>Cuando se aísla</h3>
+    <p>Si tu hijo pasa mucho tiempo encerrado, deja de cuidarse o anda sin ánimo, es fácil leerlo como flojera o desorden. A veces lo es. Pero también puede ser tristeza, y los jóvenes que no se sienten aceptados tienen más riesgo de depresión. Antes de reclamar, pregunta cómo está. Si las señales siguen, conversar con un profesional es una buena idea, para él y para ti.</p>
+    <div class="ex-pair"><p class="was">«Vives encerrado y tu pieza es un chiquero.»</p><p class="now">«Te he visto más encerrado estos días, y me preocupo. ¿Cómo estás?»</p></div>
+
+    <div class="keep"><span>Para recordar</span><p>En mi casa puedo pedir acuerdos. Sus cosas y su vida son suyas.</p></div>
+  </div>
+  <nav class="endnav"><button class="btn" type="button" data-go="p6" data-read="6">Practicar este capítulo</button><button class="link" type="button" data-go="c5">Volver al capítulo 5</button></nav>
+</section>
+
+<!-- ===================== CAPÍTULO 7 ===================== -->
+<section class="page" id="v-c7" data-view="c7" hidden>
+  <div class="runhead"><span>Lectura</span><button type="button" data-go="inicio">Índice</button></div>
+  <header class="opener">
+    <div class="numeral" aria-hidden="true">7</div>
+    <h2>Volver a acercarse</h2>
+    <p class="epigraph">Se acerca quien no cobra, pide perdón sin «pero» y deja que el otro marque el ritmo.</p>
+  </header>
+  <div class="text">
+    <p>Cuando un hijo se aleja, dan ganas de recuperarlo rápido: llamar todos los días, preguntar por qué no responde, recordarle que una madre es una sola. Casi siempre eso lo aleja más. La presión, aunque venga del amor, se siente como presión.</p>
+    <p>Acercarse es un trabajo lento y hecho de gestos pequeños y constantes: un mensaje sin reproche, un interés sincero por su vida, una invitación que acepta un no.</p>
+
+    <h3>Pedir perdón sin «pero»</h3>
+    <p>Si hay algo que reparar, un perdón de verdad tiene cuatro partes: qué hice, cómo creo que te afectó, qué voy a hacer distinto, y nada más. Sin justificaciones, sin «pero yo también sufrí», sin esperar que él pida perdón de vuelta.</p>
+    <div class="ex-pair"><p class="was">«Perdón si te molestó, pero tú tampoco eres fácil.»</p><p class="heard">No me arrepiento. La culpa es tuya.</p></div>
+    <div class="ex-pair"><p class="was">«Perdón si te molestó, pero tú tampoco eres fácil.»</p><p class="now">«Te comparé muchas veces con cómo eras antes, y entiendo que eso te hizo sentir que no te aceptaba. Lo siento. Voy a cuidar eso.»</p></div>
+
+    <h3>Respetar sus límites</h3>
+    <p>Coleman cuenta que en casi todas las cartas de hijos distanciados a sus padres aparece una misma palabra: límites. Un hijo que pone límites no está castigando: está buscando una forma de seguir en contacto sin salir herido. Respetarlos es la forma más rápida de que se aflojen.</p>
+    <div class="ex-pair"><p class="was">«¿Hasta cuándo me vas a tener así?»</p><p class="now">«Entiendo que necesitas espacio. Aquí estoy cuando quieras. ¿Qué te haría sentir cómodo para que nos veamos?»</p></div>
+
+    <h3>Tú también necesitas apoyo</h3>
+    <p>Nada de esto es fácil, y nadie debería hacerlo sola. Los grupos de madres y padres que han pasado por lo mismo, las amigas que escuchan sin juzgar y la terapia son lugares donde poner tu dolor, para que no termine cayendo sobre tu hijo.</p>
+
+    <div class="keep"><span>Para recordar</span><p>Me acerco sin cobrar, pido perdón sin «pero» y dejo que él marque el ritmo.</p></div>
+  </div>
+  <nav class="endnav"><button class="btn" type="button" data-go="p7" data-read="7">Practicar este capítulo</button><button class="link" type="button" data-go="c6">Volver al capítulo 6</button></nav>
+</section>
+
+<!-- ===================== EPÍLOGO ===================== -->
+<section class="page" id="v-epilogo" data-view="epilogo" hidden>
+  <div class="runhead"><span>Lectura</span><button type="button" data-go="inicio">Índice</button></div>
+  <header class="opener"><h2>Epílogo</h2></header>
+  <div class="text">
+    <p>Criar es sostener a alguien hasta que puede caminar solo. Lo que viene después es más difícil, porque ya no se trata de guiar, sino de quedarse cerca sin apretar.</p>
+    <p>Un hijo adulto vuelve a la casa donde se siente recibido tal como es. No la que le recuerda quién era, ni la que le cobra lo que recibió, ni la que le explica cómo tendría que haber sido. Vuelve a la casa donde puede contar algo difícil y sabe que lo van a escuchar.</p>
+    <p>No hace falta haberlo hecho todo bien. Ninguna madre lo hace. Hace falta poder decir «no sabía que lo habías vivido así», «lo siento» y «aquí estoy». Con eso, muchas puertas que parecían cerradas se vuelven a abrir.</p>
+    <p>Vuelve a los capítulos y a las prácticas cuando lo necesites, sobre todo antes de una conversación importante.</p>
+  </div>
+  <nav class="endnav"><button class="btn" type="button" data-go="cuaderno" data-read="8">Ver mi cuaderno</button><button class="link" type="button" data-go="inicio">Volver al índice</button></nav>
+</section>
+
+<!-- ===================== PRÁCTICA ===================== -->
+<section class="page" id="v-practica" data-view="practica" hidden>
+  <div class="runhead"><span>Práctica</span><button type="button" data-go="inicio">Índice</button></div>
+  <header class="opener">
+    <h2>Práctica</h2>
+    <p class="epigraph">Lo que se practica, se queda.</p>
+  </header>
+  <div class="text">
+    <p>Cada capítulo termina con su práctica, y cada práctica (desde la segunda) empieza con una pregunta de repaso del capítulo anterior. Aquí las tienes todas juntas, por si quieres volver a alguna.</p>
+    <p>En algunos ejercicios primero escribes lo que te nacería decir, sin pensarlo mucho. Después eliges a cuál de las frases típicas se parece, ves lo que tu hijo escucha con cada una y lees otras formas de decirlo.</p>
+    <p>No hay notas. Si eliges una respuesta que no es la mejor, te explico por qué y puedes volver a intentar. Lo que escribes lo encontrarás reunido en tu cuaderno, para que veas tu propio cambio.</p>
+  </div>
+  <ol class="toc" id="tocPractice2" style="margin-top:36px"></ol>
+</section>
+
+<section class="page" id="v-p" data-view="p" hidden>
+  <div class="runhead"><span id="pHead">Práctica</span><button type="button" data-go="practica">Prácticas</button></div>
+  <div id="pBody"></div>
+</section>
+
+<!-- ===================== CUADERNO ===================== -->
+<section class="page" id="v-cuaderno" data-view="cuaderno" hidden>
+  <div class="runhead"><span>Al final</span><button type="button" data-go="inicio">Índice</button></div>
+  <header class="opener">
+    <h2>Mi cuaderno</h2>
+    <p class="epigraph">Todo lo que escribiste, en un solo lugar.</p>
+  </header>
+  <div id="notebook"></div>
+  <div class="actions"><button class="btn" type="button" id="copyAll">Copiar mi cuaderno</button></div>
+  <p class="aside">Puedes pegarlo en tus notas o en un mensaje para guardarlo.</p>
+
+  <div class="text" style="margin-top:64px">
+    <h3 style="margin-top:0">Antes de una conversación importante</h3>
+    <p>Marca lo que ya sientes claro. Lo que quede sin marcar es lo que conviene pensar un poco más.</p>
+  </div>
+  <div id="ready" style="margin-top:16px"></div>
+
+  <div class="text" style="margin-top:64px" id="backup">
+    <h3 style="margin-top:0">Respaldo de mi avance</h3>
+    <p>Tu avance se guarda solo en este teléfono. Si cambias de teléfono o borras los datos del navegador, se pierde. Para no perderlo, copia tu código de respaldo y mándatelo a ti misma por WhatsApp o correo. Hazlo de vez en cuando.</p>
+  </div>
+  <div class="actions"><button class="btn" type="button" id="bkCopy">Copiar mi código de respaldo</button></div>
+  <details class="model" id="bkRestoreBox" style="margin-top:24px"><summary>Recuperar mi avance con un código</summary>
+    <label class="pl" for="bkIn" style="font-size:1rem">Pega aquí el código que te mandaste:</label>
+    <textarea class="lined short" id="bkIn" style="min-height:6.3rem"></textarea>
+    <div class="actions"><button class="btn" type="button" id="bkRestore">Recuperar</button></div>
+    <p class="aside" id="bkMsg" hidden></p>
+  </details>
+
+  <p class="aside" style="margin-top:64px">¿Quieres empezar de cero? <button class="link" type="button" id="resetAll">Borrar lo que escribí</button></p>
+  <p class="aside" id="resetConfirm" hidden>Se borra todo lo que escribiste y tus respuestas. <button class="link" type="button" id="resetYes" style="color:var(--no)">Sí, borrar todo</button> &nbsp; <button class="link" type="button" id="resetNo">No, mantener</button></p>
+</section>
+
+<!-- ===================== NOTAS ===================== -->
+<section class="page" id="v-notas" data-view="notas" hidden>
+  <div class="runhead"><span>Al final</span><button type="button" data-go="inicio">Índice</button></div>
+  <header class="opener"><h2>Notas y bibliografía</h2></header>
+  <div class="text notes">
+    <p>Las ideas de este libro vienen del trabajo de investigadores y profesionales de la salud mental. Es material educativo y no reemplaza la ayuda de un psicólogo. Si una situación te angustia mucho, o si tu hijo muestra señales de estar muy triste, conversarlo con un profesional es una buena decisión.</p>
+    <h3>Capítulos 1, 5 y 7</h3>
+    <p>Joshua Coleman, <em>Rules of Estrangement</em> (2021), sobre padres e hijos adultos que se distancian, la importancia de escuchar en vez de defender la propia versión, y los límites.<br>
+    <a href="https://greatergood.berkeley.edu/article/item/how_parents_can_start_to_reconcile_with_their_kids" target="_blank" rel="noopener">Greater Good, Berkeley: cómo empezar a reconciliarse con los hijos</a><br>
+    <a href="https://www.cbc.ca/radio/outintheopen/estrangement-1.4548852/is-this-going-to-be-forever-how-to-handle-losing-contact-with-a-child-1.4548921" target="_blank" rel="noopener">CBC: entrevista a Joshua Coleman</a></p>
+    <h3>Capítulo 2</h3>
+    <p>Jeffrey Jensen Arnett, sobre la adultez emergente, la etapa entre los dieciocho y los treinta años.<br>
+    <a href="https://www.apa.org/monitor/jun06/emerging" target="_blank" rel="noopener">Asociación Americana de Psicología: adultez emergente</a></p>
+    <h3>Capítulo 3</h3>
+    <p>Caitlin Ryan y el Family Acceptance Project, Universidad Estatal de San Francisco, sobre las conductas familiares que dañan y las que protegen.<br>
+    <a href="https://familyproject.sfsu.edu/" target="_blank" rel="noopener">familyproject.sfsu.edu</a></p>
+    <p>Stephen Russell y colegas (2018), «Chosen Name Use Is Linked to Reduced Depressive Symptoms, Suicidal Ideation, and Suicidal Behavior Among Transgender Youth», <em>Journal of Adolescent Health</em>.<br>
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6165713" target="_blank" rel="noopener">El estudio completo</a></p>
+    <h3>Capítulo 4</h3>
+    <p>Sobre la culpa inducida: <a href="https://health.clevelandclinic.org/guilt-tripping-definition-and-examples" target="_blank" rel="noopener">Cleveland Clinic</a> y <a href="https://positivepsychology.com/guilt-tripping-meaning/" target="_blank" rel="noopener">Positive Psychology</a>.</p>
+    <h3>Capítulos 6 y 7</h3>
+    <p>John y Julie Gottman, Instituto Gottman, sobre los intentos de reparación y los acuerdos.<br>
+    <a href="https://www.gottman.com/blog/repair-attempts-the-secret-weapon-of-emotionally-connected-couples/" target="_blank" rel="noopener">gottman.com: intentos de reparación</a></p>
+    <h3>El ritmo del libro</h3>
+    <p>Practicar justo después de leer, repasar al día siguiente y mezclar los temas al final se apoya en la investigación sobre la memoria: el efecto de la prueba (Henry Roediger y Jeffrey Karpicke, 2006) y la práctica espaciada. Pensar tu propia respuesta antes de ver otras se apoya en el efecto de generación (Norman Slamecka y Peter Graf, 1978).</p>
+  </div>
+</section>
+
+</main>
+
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "seguir-siendo-su-casa-v1";
+  var state = {read:{}, pdone:{}, step:{}, mc:{}, gen:{}, rev:{}, w:{}, first:{}, ready:{}};
+  try { var raw = localStorage.getItem(KEY); if (raw){ var s = JSON.parse(raw); for (var k in state) if (s[k]) state[k] = s[k]; } } catch(e){}
+  var canSave = (function(){ try{ localStorage.setItem(KEY+"-t","1"); var ok = localStorage.getItem(KEY+"-t")==="1"; localStorage.removeItem(KEY+"-t"); return ok; }catch(e){ return false; } })();
+  if (!canSave){ var sw = document.getElementById("saveWarn"); if (sw) sw.hidden = false; }
+  function saveNow(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  window.addEventListener("pagehide", saveNow);
+  document.addEventListener("visibilitychange", function(){ if (document.visibilityState==="hidden") saveNow(); });
+  var saveT; function save(){ clearTimeout(saveT); saveT = setTimeout(function(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }, 250); }
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function toast(m){ var t=document.createElement("div"); t.className="toast"; t.setAttribute("role","status"); t.textContent=m; document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 2600); }
+
+  var CHAPTERS = ["Qué quiero lograr cuando le hablo","«Antes eras…»","Quién es hoy","Lo que se saca en cara","Dos memorias de una misma historia","Su espacio, sus cosas, la casa","Volver a acercarse"];
+  var NCH = CHAPTERS.length;
+  var DISF = ["Compararlo con el pasado","Sacarle en cara lo que hice","Culpar a quién es","Ponerme yo de víctima","Es una frase honesta"];
+  function disfraz(q, ctx, right, fbs){ return {k:"mc", q:q, ctx:ctx, o:DISF.map(function(l, i){ return [l, i===right?1:0, fbs[i] || fbs.d]; })}; }
+  function recall(ch, q, o){ return {k:"mc", recall:ch, q:q, o:o}; }
+
+  var P = [
+    { items:[ // 1
+      {k:"gen", id:"g1a", title:"Capítulo 1. Cuando llega después de semanas",
+        sit:"Tu hijo llega de visita después de casi un mes sin venir.",
+        ask:"¿Qué le dices al abrir la puerta? Escribe lo primero que te salga.",
+        o:[["«Ah, te acordaste de que tienes mamá.»",0,"Llegaste debiendo."],
+           ["«Qué milagro. Pensé que te habías olvidado de la dirección.»",0,"Te reclamo con humor, pero te reclamo."],
+           ["«Bueno, pasa. Yo aquí, sola como siempre.»",0,"Me tienes abandonada, y deberías sentirte culpable."],
+           ["«¡Qué bueno verte! Te eché de menos. Pasa.»",1,"Me alegra que estés aquí. Puedes volver cuando quieras."]],
+        alts:["«¡Hola! Qué alegría. Te extrañé estas semanas.»","«Qué rico verte. ¿Te preparo algo?»"]},
+      {k:"mc", q:"Tu hijo te cuenta que decidió cambiarse de carrera. No estás de acuerdo. ¿Qué respuesta busca llevarse bien, y no solo sentirte bien tú?", o:[
+        ["«Haz lo que quieras, total ya no me pides opinión.»",0,"Te desahoga a ti, pero a él le llega un castigo. La próxima vez te lo cuenta más tarde, o no te lo cuenta."],
+        ["«Es tu decisión. Me preocupa un poco, ¿me cuentas qué te hizo decidirlo?»",1,"Reconoces que es su vida, dices lo que sientes sin imponerlo, y le preguntas de verdad."],
+        ["«Yo solo quiero lo mejor para ti, por eso te digo que te vas a arrepentir.»",0,"Empieza con cariño, pero termina en una sentencia. Él escucha que ya decidiste por él."]]},
+      {k:"gen", id:"g1b", title:"Capítulo 1. Cuando no me consulta",
+        sit:"Te enteras por otra persona de que tu hijo se va a vivir con su pareja. A ti no te había contado.",
+        ask:"¿Qué le dices cuando hablan? Escribe lo primero que te salga.",
+        o:[["«Claro, la mamá siempre es la última en enterarse.»",0,"Me importa más quedar dolida que saber cómo estás."],
+           ["«¿Y cuándo pensabas contarme? ¿O ya no soy nada para ti?»",0,"Me fallaste, y lo vas a pagar."],
+           ["«Ya, haz lo que quieras. Ya estás grande.»",0,"Me molesta, pero no te lo voy a decir de frente."],
+           ["«Supe que te vas a vivir con tu pareja. Me dio pena enterarme por otro lado, me hubiera gustado que me lo contaras tú. ¿Cómo estás con el cambio?»",1,"Me importa lo que te pasa, y te digo con calma lo que me dolió."]],
+        alts:["«Me contaron lo de la mudanza. Me alegro por ti. Y te confieso que me hubiera gustado saberlo por ti.»","«Me quedé con ganas de que me lo contaras tú. ¿Me cuentas cómo lo decidieron?»"]},
+      {k:"mc", q:"«Algún día vas a entender todo lo que hice por ti.» ¿Qué intención lleva escondida?", o:[
+        ["Ninguna, es una reflexión.",0,"Suena a reflexión, pero lleva una cuenta pendiente adentro."],
+        ["Que reconozca lo que hice y se sienta en deuda.",1,"Es la intención de sentirse valorada. Es legítima, pero dicha así se convierte en cobro."],
+        ["Prepararlo para cuando sea padre.",0,"Puede parecerlo, pero lo que él escucha es una deuda."]]},
+      {k:"mc", q:"¿Cuál de estas frases le habla al adulto que es, y no al niño que fue?", o:[
+        ["«Abrígate, que después te enfermas.»",0,"Es cariño, pero le habla a un niño que no sabe cuidarse."],
+        ["«No me gusta esa persona para ti. Te lo prohíbo.»",0,"A un adulto no se le prohíbe con quién estar. Puedes opinar; no decidir."],
+        ["«Esa persona no me da confianza, te lo digo con cariño. Pero tú la conoces mejor que yo.»",1,"Das tu opinión como opinión, y respetas que la decisión es suya."]]}
+    ]},
+    { items:[ // 2
+      recall(1, "Antes de hablarle a tu hijo, ¿cuál es la pregunta más útil que te puedes hacer?", [
+        ["¿Tengo la razón en esto?",0,"Aunque la tengas, tener la razón no siempre acerca."],
+        ["¿Quiero llevarme bien con él, o quiero sentirme bien yo?",1,"Esa pregunta separa lo que te desahoga de lo que mejora la relación."],
+        ["¿Cómo lo digo para que me haga caso?",0,"Esa pregunta busca controlar, y un hijo adulto lo nota."]]),
+      {k:"gen", id:"g2a", title:"Capítulo 2. Cuando lo extraño",
+        sit:"Tu hijo antes te contaba todo. Ahora contesta con monosílabos y pasa poco tiempo contigo.",
+        ask:"¿Qué le dirías? Escribe lo primero que te salga.",
+        o:[["«Antes conversábamos tanto. ¿Qué te pasó?»",0,"El de hoy me gusta menos. Algo malo te pasó."],
+           ["«Ya no eres el mismo de antes.»",0,"Te prefería como eras."],
+           ["«Ya sé, ya no me necesitas.»",0,"Crecer es traicionarme."],
+           ["«Me gusta mucho conversar contigo. ¿Te tinca que salgamos a almorzar el domingo?»",1,"Me importas, y te invito sin cobrarte nada."]],
+        alts:["«Echo de menos nuestras conversaciones. Cuando tengas ganas, me encantaría que me contaras cómo estás.»","«¿Vamos a tomar un café esta semana? Invito yo.»"]},
+      {k:"mc", q:"Tu hijo de 24 años cambió de trabajo tres veces este año y se cambió dos veces de casa. ¿Qué dice la investigación sobre esa etapa?", o:[
+        ["Que algo anda mal en él y hay que preocuparse.",0,"No necesariamente. Entre los 18 y los 30 la inestabilidad es lo esperable."],
+        ["Que es la etapa más inestable de la vida en trabajo, amor y vivienda, y es normal.",1,"Arnett la llama adultez emergente. Es una etapa de búsqueda."],
+        ["Que es culpa de cómo lo criaste.",0,"No hay que buscar culpables: es propio de la edad."]]},
+      {k:"gen", id:"g2b", title:"Capítulo 2. Cuando repite algo de chico",
+        sit:"Tu hijo olvidó pagar una cuenta que habían quedado de pagar entre los dos. Te molesta.",
+        ask:"¿Qué le dices? Escribe lo primero que te salga.",
+        o:[["«Siempre has sido así de irresponsable, desde chico.»",0,"No vas a cambiar nunca."],
+           ["«Igual que cuando tenías diez años y perdías todo.»",0,"Sigues siendo ese niño que fallaba."],
+           ["«Ya ni me sorprende.»",0,"Ya no espero nada de ti."],
+           ["«Se nos pasó la cuenta y me complicó. ¿Cómo hacemos para que no vuelva a pasar? ¿Te sirve que pongamos un recordatorio?»",1,"Pasó algo concreto, me afectó, y busquemos cómo resolverlo."]],
+        alts:["«Me preocupé con lo de la cuenta. Necesito que la paguemos a tiempo. ¿Qué te ayudaría a acordarte?»","«Se te pasó la cuenta. ¿La podemos pagar hoy? Y para la próxima, ¿cómo nos organizamos?»"]},
+      {k:"mc", q:"¿Cuándo hablar del pasado no es un reproche?", o:[
+        ["Nunca. Es mejor no mencionarlo.",0,"Los recuerdos lindos se pueden compartir. Lo que importa es para qué."],
+        ["Cuando se ofrece como invitación: «Me acordé de cuando íbamos a la playa, ¿vamos un día?».",1,"La nostalgia acerca cuando invita, y aleja cuando compara."],
+        ["Cuando es verdad lo que se dice.",0,"Algo puede ser verdad y aun así sonar a comparación."]]}
+    ]},
+    { items:[ // 3
+      recall(2, "«Antes no eras así de desordenado.» ¿Qué escucha tu hijo?", [
+        ["Que te preocupa el orden.",0,"Eso es lo que quieres decir, pero no lo que escucha."],
+        ["Que la persona que es hoy te gusta menos que la que era.",1,"Por eso conviene hablar del presente: lo que pasa hoy y lo que necesitas tú."],
+        ["Que tiene que ordenar.",0,"Lo entiende, pero se queda con la comparación."]]),
+      {k:"gen", id:"g3a", title:"Capítulo 3. Cuando todo se lo atribuyo a quién es",
+        sit:"Tu hijo, que es trans, está más irritable y desordenado últimamente.",
+        ask:"¿Qué le dices? Escribe lo primero que te salga.",
+        o:[["«Desde que empezaste con esto, eres otra persona.»",0,"Lo que eres es un problema, y todo lo malo viene de ahí."],
+           ["«Antes eras distinto. Antes no tenías estas cosas.»",0,"Te prefería antes de que fueras tú."],
+           ["«¿No será que todo esto te tiene así?»",0,"Una pregunta que culpa a tu identidad, con forma de preocupación."],
+           ["«Te he notado más cansado y con menos ganas estos días. ¿Cómo estás?»",1,"Veo lo que te pasa, y me importa, sin culpar a quién eres."]],
+        alts:["«Te veo tenso estos días. No tienes que contarme todo, pero si quieres conversar, aquí estoy.»","«Necesito que la pieza quede más ordenada. Y aparte de eso, ¿cómo vas tú?»"]},
+      {k:"mc", q:"Según el Family Acceptance Project, ¿qué tienen en común casi todos los padres que rechazan a su hijo?", o:[
+        ["No lo quieren.",0,"Al contrario. Casi siempre lo quieren mucho."],
+        ["Creen que lo están protegiendo.",1,"Por eso el cambio empieza por conocer qué conductas dañan, aunque vengan del cariño."],
+        ["Tienen otra religión.",0,"Puede influir, pero no es lo común a todos."]]},
+      {k:"gen", id:"g3b", title:"Capítulo 3. Cuando se me sale su nombre anterior",
+        sit:"En una comida familiar se te sale el nombre anterior de tu hijo. Él te mira serio.",
+        ask:"¿Qué haces o dices? Escribe lo primero que te salga.",
+        o:[["«Ay, es que tantos años diciéndote así, no me puedes pedir que cambie de un día para otro.»",0,"Mi comodidad importa más que quién eres."],
+           ["No digo nada y sigo conversando, como si no hubiera pasado.",0,"No me importa que te duela."],
+           ["«Perdón, perdón, soy un desastre, no sé qué me pasa, qué vergüenza…»",0,"Ahora tienes que consolarme a mí."],
+           ["Me corrijo con naturalidad, uso su nombre y sigo conversando.",1,"Te veo como eres, y no hago de esto un drama."]],
+        alts:["Te corriges («perdón, quise decir…» y su nombre) y sigues. Después, a solas, si sientes que fue incómodo: «Se me salió en la comida. Lo estoy practicando».","Si alguien de la familia usa el nombre anterior, corregirlo tú con calma también protege a tu hijo."]},
+      {k:"mc", q:"«Te voy a querer igual, pero no me pidas que lo entienda.» ¿Qué escucha tu hijo?", o:[
+        ["Que lo quieres incondicionalmente.",0,"Eso intentas decir, pero el «pero» pesa más."],
+        ["Que lo quieres a pesar de quién es.",1,"No necesitas entenderlo todo. Puedes decir: «No lo entiendo todo todavía, pero quiero aprender, y te quiero tal como eres»."],
+        ["Que necesitas tiempo.",0,"Puede que lo necesites, y está bien decirlo. Pero así dicho, suena a rechazo."]]}
+    ]},
+    { items:[ // 4
+      recall(3, "Algo de tu hijo te molesta. ¿Qué haces?", [
+        ["Le digo que desde que cambió, está así.",0,"Eso es culpar a su identidad. Es la forma de rechazo menos visible."],
+        ["Hablo de lo concreto que me molesta, no de quién es.",1,"El orden, el horario, lo que sea: eso se puede conversar sin tocar su identidad."],
+        ["Me lo guardo.",0,"Lo que se guarda vuelve más grande. Dilo, pero sobre lo concreto."]]),
+      {k:"gen", id:"g4a", title:"Capítulo 4. Cuando no viene para mi cumpleaños",
+        sit:"Tu hijo te avisa que no puede venir a tu cumpleaños porque tiene un compromiso de trabajo.",
+        ask:"¿Qué le respondes? Escribe lo primero que te salga.",
+        o:[["«Con todo lo que yo hice por ti, y no puedes venir un día.»",0,"Me debes, y me estás pagando mal."],
+           ["«No te preocupes, si yo estoy acostumbrada a estar sola.»",0,"Me tienes abandonada. Siéntete culpable."],
+           ["«Ya, claro. El trabajo es más importante que tu mamá.»",0,"Elegiste mal, y te lo voy a recordar."],
+           ["«Qué pena, me hacía ilusión verte. ¿Nos juntamos el fin de semana para celebrar?»",1,"Me importa verte, y busco otra forma."]],
+        alts:["«Uf, me da pena. ¿Podemos celebrar otro día, los dos?»","«Entiendo. Te voy a extrañar ese día. ¿Me llamas aunque sea un rato?»"]},
+      disfraz("¿Qué hay detrás de esta frase?", "«Ya no me necesitas, ¿no? Ahora tienes tu vida.»", 3, {3:"Convierte su independencia en una herida tuya. Él se queda sintiendo que crecer es fallarte.", 1:"Se parece, pero no menciona lo que hiciste. Lo que hace es ponerte en el lugar de la que sufre.", d:"Mira quién queda como la que sufre en esta frase."}),
+      disfraz("¿Y esta?", "«Para esto me saqué la mugre trabajando tantos años.»", 1, {1:"Convierte lo que diste en deuda, y te pasa la cuenta.", d:"Mira de qué está hablando: de lo que se dio, y de que no se devolvió."}),
+      disfraz("¿Y esta?", "«Me pone triste que nos veamos tan poco. Me encantaría verte más seguido.»", 4, {4:"Dice lo que sientes y lo que quieres, sin culpa ni cuenta pendiente.", 3:"Habla de tu tristeza, pero no te pone de víctima: no lo culpa ni le exige nada. Es honesta.", d:"No compara, no cobra ni culpa. Es una frase honesta."}),
+      {k:"gen", id:"g4b", title:"Capítulo 4. Cuando me dice algo que le dolió",
+        sit:"Tu hijo te dice, molesto: «Me hiciste sentir que nunca nada de lo que hacía era suficiente».",
+        ask:"¿Qué le respondes? Escribe lo primero que te salga.",
+        o:[["«¿Y por qué me hablas así? Yo no merezco esto.»",0,"Tu dolor no importa; ahora la que sufre soy yo."],
+           ["«Ahora resulta que fui una pésima madre.»",0,"Si me cuentas lo que te duele, me victimizo y tú quedas mal."],
+           ["«Yo solo quería lo mejor para ti.»",0,"Tu dolor no tiene razón de ser."],
+           ["«Me cuesta escucharlo, pero quiero entender. ¿En qué momentos lo sentiste?»",1,"Lo que sentiste me importa, aunque me duela."]],
+        alts:["«No sabía que lo vivías así. Lo siento. Cuéntame más.»","«Te creo. No era mi intención, pero entiendo que así te llegó.»"]}
+    ]},
+    { items:[ // 5
+      recall(4, "Necesitas sentir que lo que hiciste por tu hijo tuvo valor. ¿Cómo lo dices?", [
+        ["«Algún día vas a entender todo lo que hice por ti.»",0,"Es la misma necesidad, pero dicha como cobro."],
+        ["«A veces necesito sentir que lo que viví contigo tuvo valor para ti. Me haría bien escucharlo, si te nace.»",1,"Dices tu necesidad de frente, y aceptas que no se puede exigir."],
+        ["No lo digo nunca.",0,"Callarlo tampoco ayuda. Se puede decir sin cobrar."]]),
+      {k:"gen", id:"g5a", title:"Capítulo 5. Cuando recuerda algo distinto",
+        sit:"Tu hijo te dice: «Cuando era chico, me sentía solo. Tú nunca estabas». Tú recuerdas que trabajabas mucho, pero que estabas.",
+        ask:"¿Qué le respondes? Escribe lo primero que te salga.",
+        o:[["«Eso no fue así. Yo siempre estuve.»",0,"Tu recuerdo está equivocado."],
+           ["«Trabajaba para darte de comer. ¿Qué querías que hiciera?»",0,"No tienes derecho a sentirte así."],
+           ["«Tú eras muy chico para acordarte bien.»",0,"Lo que sentiste no cuenta."],
+           ["«No sabía que lo habías vivido así. Me duele. Cuéntame cómo era para ti.»",1,"Tu recuerdo me importa, aunque yo lo recuerde distinto."]],
+        alts:["«Yo trabajaba mucho, y entiendo que tú me sentías lejos. Las dos cosas son verdad. Lo siento.»","«Gracias por contármelo. ¿Qué te hubiera ayudado en esa época?»"]},
+      {k:"mc", q:"¿Qué significa escuchar el recuerdo de un hijo sin defenderse?", o:[
+        ["Aceptar que fui mala madre.",0,"No. Es reconocer que él lo vivió así, aunque tú lo recuerdes distinto."],
+        ["Reconocer que lo vivió así, aunque yo lo recuerde distinto.",1,"Su recuerdo y el tuyo pueden ser verdad al mismo tiempo."],
+        ["Quedarme callada.",0,"Escuchar es activo: preguntar, reconocer, decir que te duele."]]},
+      {k:"gen", id:"g5b", title:"Capítulo 5. Cuando lo culpo de su infancia",
+        sit:"En una discusión, sientes ganas de recordarle a tu hijo lo difícil que fue de chico: las notas, los problemas en el colegio.",
+        ask:"¿Qué te sale decirle? Escribe lo primero, aunque no te guste.",
+        o:[["«Tú tampoco fuiste un santo. Con todo lo que me hiciste pasar…»",0,"Te voy a cobrar tu infancia."],
+           ["«Desde chico me has dado problemas.»",0,"Siempre fuiste un problema."],
+           ["«Mejor no hablemos del pasado, porque ahí sí que pierdes tú.»",0,"Tengo con qué hacerte daño."],
+           ["Hago una pausa. «Estoy alterada y no quiero decir algo injusto. ¿Lo seguimos más tarde?»",1,"Me cuido de no herirte, y la conversación sigue."]],
+        alts:["«Me doy cuenta de que estoy por sacar cosas viejas. No es justo. Hablemos de lo que pasa hoy.»"]}
+    ]},
+    { items:[ // 6
+      recall(5, "Tu hijo dice que de chico se sentía solo. Tú recuerdas haber estado. ¿Qué es cierto?", [
+        ["Solo mi recuerdo, porque yo era la adulta.",0,"Ser adulta no hace tu recuerdo más verdadero que lo que él sintió."],
+        ["Las dos cosas pueden ser verdad: yo estuve como pude, y él se sintió solo.",1,"Un niño no ve el esfuerzo; ve si estás o no en ese momento."],
+        ["Solo el suyo.",0,"Tu esfuerzo también fue real. No hay que elegir una sola versión."]]),
+      {k:"gen", id:"g6a", title:"Capítulo 6. Cuando quiero usar su pieza",
+        sit:"Tu hijo se fue hace un año y dejó muchas cosas en su pieza, incluidos sus peluches de chico. Quieres usar ese espacio.",
+        ask:"¿Qué le dices? Escribe lo primero que te salga.",
+        o:[["«Si los dejaste es porque no te importan. Los voy a regalar.»",0,"Te fuiste, y te castigo."],
+           ["«Te saqué todo a unas cajas. Si no lo vienes a buscar, lo boto.»",0,"Aquí ya no tienes lugar."],
+           ["«Total, tú ya hiciste tu vida, ¿para qué quieres estas cosas?»",0,"Ya no eres parte de esta casa."],
+           ["«Me gustaría usar tu pieza. ¿Cuándo podrías venir a ver qué quieres llevarte y qué guardamos?»",1,"Tus cosas son tuyas, y decidimos juntos."]],
+        alts:["«Estoy pensando en ordenar tu pieza. Antes de tocar nada, quiero que me digas qué es importante para ti.»","«Tus peluches los guardé en una caja con cuidado. ¿Quieres llevártelos o te los guardo acá?»"]},
+      {k:"mc", q:"Tu hijo vive contigo y no ayuda en la casa. ¿Cuál es un acuerdo entre adultos y no una regla de mamá?", o:[
+        ["«Mientras vivas bajo mi techo, se hace lo que yo digo.»",0,"Le habla a un niño. Un adulto se siente humillado y se aleja."],
+        ["«Vivimos dos adultos acá y los dos llegamos cansados. Necesito que acordemos cómo mantener la casa. ¿Qué te acomoda a ti?»",1,"Dices lo que necesitas, reconoces que él también se cansa, y le preguntas."],
+        ["«Ya estás grande, deberías saber qué hacer sin que te lo diga.»",0,"Suena a adulto, pero es un reproche. Y no dice qué necesitas."]]},
+      {k:"gen", id:"g6b", title:"Capítulo 6. Cuando se aísla",
+        sit:"Tu hijo pasa todo el día encerrado en su pieza. Está desordenada y él se ve descuidado.",
+        ask:"¿Qué le dices? Escribe lo primero que te salga.",
+        o:[["«Vives encerrado y tu pieza es un chiquero.»",0,"Eres un problema."],
+           ["«Antes eras tan limpio. ¿Qué te pasó?»",0,"El de antes era mejor."],
+           ["«No sé qué te pasa, pero así no se puede vivir.»",0,"Me molestas, y no me interesa saber por qué."],
+           ["«Te he visto más encerrado estos días, y me preocupo. ¿Cómo estás?»",1,"Me importa cómo estás, más que el orden."]],
+        alts:["«No te voy a retar. Solo quiero saber cómo estás. ¿Quieres que salgamos a caminar un rato?»","Si la tristeza dura semanas: «Te veo con poco ánimo hace tiempo. ¿Te gustaría hablar con alguien? Yo te puedo acompañar a buscar»."]},
+      {k:"build", title:"Capítulo 6. Mi acuerdo para la casa", lead:"Prepara un acuerdo para la casa",
+        hint:"Esto no lo revisa nadie, y no hay respuesta correcta. Sirve para que llegues a la conversación con el acuerdo ya pensado, y no improvises en el momento. Queda guardado en tu cuaderno.",
+        fields:[["a1","Lo que necesito","Concreto: qué, no «que seas ordenado»."],["a2","Por qué es importante para mí","Lo que hay detrás."],["a3","Lo que entiendo de ti","Que también se cansa, que tiene sus tiempos."],["a4","Lo que te pregunto","Qué le acomoda a él."],["a5","Lo que podríamos acordar","Abierto, para decidirlo juntos."]]}
+    ]},
+    { items:[ // 7
+      recall(6, "Quieres usar la pieza de tu hijo, que se fue de la casa. ¿Qué haces?", [
+        ["Saco sus cosas, total no las usa.",0,"Sacarlas sin preguntar le dice que ya no tiene lugar."],
+        ["Le pido que venga a decidir qué se lleva y qué guardamos.",1,"Sus cosas son suyas. Tú puedes pedir el espacio con tiempo."],
+        ["Le doy una semana o lo boto.",0,"Es un ultimátum. Suena a castigo."]]),
+      {k:"mc", q:"¿Cuál de estos es un perdón de verdad?", o:[
+        ["«Perdón si te molestó, pero tú tampoco eres fácil.»",0,"El «pero» borra el perdón y devuelve la culpa."],
+        ["«Te comparé muchas veces con cómo eras antes, y entiendo que te hizo sentir que no te aceptaba. Lo siento. Voy a cuidar eso.»",1,"Dice qué hiciste, cómo le afectó y qué harás distinto. Sin justificarte."],
+        ["«Perdón por ser tan mala madre.»",0,"Suena a perdón, pero pone el foco en ti y él termina consolándote."]]},
+      {k:"sim"},
+      {k:"gen", id:"g7a", title:"Capítulo 7. Cuando pide espacio",
+        sit:"Tu hijo te dice: «Mamá, necesito un tiempo sin vernos tanto. No es para siempre».",
+        ask:"¿Qué le respondes? Escribe lo primero que te salga.",
+        o:[["«¿Y qué te hice yo para que me trates así?»",0,"Tu necesidad es un ataque contra mí."],
+           ["«Está bien, si eso quieres. No te molesto más.»",0,"Me retiro ofendida. Ahora te toca sentir culpa."],
+           ["«¿Hasta cuándo me vas a tener así?»",0,"Tu límite es un castigo para mí."],
+           ["«Me cuesta, pero lo respeto. Aquí estoy cuando quieras. ¿Te puedo escribir de vez en cuando, sin que tengas que responder?»",1,"Te respeto, y la puerta queda abierta."]],
+        alts:["«Gracias por decírmelo de frente. Te quiero, y voy a respetar tu tiempo.»"]}
+    ]}
+  ];
+
+  var FINAL = [
+    {ch:2, k:"mc", q:"«Antes me abrazabas más.» ¿Qué es?", o:[
+      ["Un comentario cariñoso.",0,"Nace del cariño, pero lo que él escucha es una comparación en la que pierde."],
+      ["Una comparación con el pasado.",1,"Mejor: «Me encantan tus abrazos», y recibirlos cuando lleguen."],
+      ["Una petición clara.",0,"No pide nada concreto. Reclama."]]},
+    {ch:4, k:"mc", q:"«Yo me sacrifiqué toda la vida para que tú tuvieras lo que yo no tuve.» ¿Qué pasa si se dice en medio de una discusión?", o:[
+      ["Él entiende tu esfuerzo y se acerca.",0,"Dicho en una discusión, se escucha como una cuenta por cobrar."],
+      ["Él siente que tiene una deuda, y se aleja o cede por culpa.",1,"El sacrificio fue real. Usado como argumento, se vuelve culpa."],
+      ["Nada, es solo información.",0,"En una discusión, nada es solo información."]]},
+    {ch:3, k:"mc", q:"Tu hijo, que es gay, llega a casa triste. ¿Qué evitas decir?", o:[
+      ["«¿Quieres contarme qué pasó?»",0,"Esta es buena: pregunta sin suponer."],
+      ["«¿Ves? Esa vida te trae puros problemas.»",1,"Culpa a su identidad de su tristeza. Es una conducta de rechazo, aunque nazca del miedo."],
+      ["«Te veo triste. Aquí estoy.»",0,"Esta también es buena: acompaña sin juzgar."]]},
+    {ch:5, k:"mc", q:"«Tú eras muy chico para acordarte bien.» ¿Qué le dice a tu hijo?", o:[
+      ["Que lo protegiste.",0,"Lo que escucha es otra cosa."],
+      ["Que lo que sintió no cuenta.",1,"Mejor: «No sabía que lo habías vivido así. Cuéntame»."],
+      ["Que hay que olvidar el pasado.",0,"Se parece, pero lo que más pesa es que invalida su recuerdo."]]},
+    {ch:1, k:"mc", q:"Tu hijo se tatuó sin avisarte. ¿Qué respuesta le habla a un adulto?", o:[
+      ["«¿Y quién te dio permiso?»",0,"Un adulto no necesita permiso para su propio cuerpo."],
+      ["«No es mi estilo, la verdad. ¿Qué significa para ti?»",1,"Tu opinión cabe, y tu curiosidad también."],
+      ["«Haz lo que quieras, total nunca me haces caso.»",0,"Castiga con distancia. Es la intención de sentirse bien tú."]]},
+    {ch:6, k:"mc", q:"Tu hijo dejó su ropa de invierno en tu casa al irse. ¿Qué haces?", o:[
+      ["La regalo. Si la dejó, no la quiere.",0,"Es una lectura, no un hecho. Pregunta antes."],
+      ["Le pregunto si la quiere, o si se la guardo.",1,"Sus cosas son suyas."],
+      ["Le digo: «Tus cosas están botadas acá, ven a buscarlas».",0,"«Botadas» ya es un reproche."]]},
+    {ch:7, k:"mc", q:"Tu hijo no te ha llamado en dos semanas. ¿Qué mensaje acerca?", o:[
+      ["«Hola, ¿sigues vivo? Ya ni me llamas.»",0,"El humor no tapa el reproche."],
+      ["«Hola, te pensé hoy. Espero que estés bien. Un abrazo.»",1,"Un mensaje sin cobro, que no exige respuesta. Así se vuelve a tener ganas de llamar."],
+      ["«Dime si hice algo, porque no entiendo nada.»",0,"Le pasa tu angustia para que él la resuelva."]]},
+    {ch:4, k:"mc", q:"Tu hijo te reclama algo con dureza. ¿Qué respuesta no lo convierte en el culpable de tu dolor?", o:[
+      ["«¿Por qué me hablas así? No me lo merezco.»",0,"Cambia el foco a tu dolor. Él aprende que contigo no se puede hablar."],
+      ["«Me duele cómo me lo dices, pero quiero entender lo que te pasa. ¿Me lo cuentas con calma?»",1,"Puedes decir que el tono te duele, y aun así escuchar lo de fondo."],
+      ["Me pongo a llorar.",0,"Sentir es humano. Pero si siempre termina así, él deja de contarte cosas."]]},
+    {ch:3, k:"mc", q:"¿Qué dice el estudio de Russell (2018) sobre el nombre elegido?", o:[
+      ["Que no influye en nada.",0,"Encontró lo contrario."],
+      ["Que usarlo en más lugares de su vida se asocia con menos depresión y menos pensamientos suicidas.",1,"Es uno de los gestos más simples y que más protegen."],
+      ["Que solo importa en el colegio.",0,"La casa es uno de los lugares que más cuenta."]]},
+    {ch:7, k:"mc", q:"Tu hijo te pone un límite: «No quiero hablar de mi pareja contigo por ahora». ¿Qué haces?", o:[
+      ["Insisto, porque soy su madre y tengo derecho a saber.",0,"Insistir hace que el límite se endurezca."],
+      ["Lo respeto, y le digo que cuando quiera contarme, me encantaría escucharlo.",1,"Respetar un límite es la forma más rápida de que se afloje."],
+      ["Le pregunto a sus amigos.",0,"Es saltarse su límite por otro lado. Si lo descubre, pierde la confianza."]]}
+  ];
+
+  var KEEP = ["¿Quiero llevarme bien con él, o quiero sentirme bien yo con lo que le digo?","Le hablo a la persona que es hoy, no a la que fue.","Si algo me molesta, hablo de eso. No de quién es.","Lo que di, lo di. No lo cobro.","Su recuerdo y el mío pueden ser verdad al mismo tiempo.","En mi casa puedo pedir acuerdos. Sus cosas y su vida son suyas.","Me acerco sin cobrar, pido perdón sin «pero» y dejo que él marque el ritmo."];
+
+  var SIM = {
+    start:{say:"Tu hijo, que se fue de la casa hace unos meses, viene a buscar unas cosas. Llega serio y apurado. ¿Qué le dices?", o:[
+      ["«Por fin te dignas a venir.»",null,"Se tensa y se va directo a su pieza. Empezaste con un cobro, y él se puso en guardia."],
+      ["«Qué bueno verte. Tus cosas están donde las dejaste. ¿Quieres un café, o vas apurado?»","n2"],
+      ["«Te dejé todo en cajas, total ya no vives acá.»",null,"Asiente sin mirarte. Lo que escuchó fue: aquí ya no tienes lugar."]]},
+    n2:{say:"«Voy medio apurado.» Mientras guarda sus cosas, ves que está más delgado y con ojeras.", o:[
+      ["«Estás flaco. Antes no eras así de descuidado.»",null,"Se cierra. Mezclaste preocupación con comparación, y le llegó solo la comparación."],
+      ["«Te veo cansado. No te voy a preguntar mucho, pero me importa cómo estás.»","n3"],
+      ["Imagina que te responde: «No quiero hablar, mamá. Solo vine por mis cosas».","nNo"]]},
+    nNo:{say:"«No quiero hablar, mamá. Solo vine por mis cosas.»", o:[
+      ["«Ya, como quieras. Total, nunca te importé.»",null,"Se va más rápido. Respondiste a su límite con un cobro."],
+      ["«Está bien. ¿Te ayudo a bajar las cajas? Cuando quieras conversar, aquí estoy.»","endNo"]]},
+    endNo:{end:true, say:"Te da las gracias, y se va. No hubo conversación, pero respetaste su límite y la puerta quedó abierta. Muchas veces el acercamiento empieza así: con una visita que salió bien."},
+    n3:{say:"Se detiene. «Estoy bien… bueno, más o menos. Ha sido difícil.»", o:[
+      ["«¿Ves? Si te hubieras quedado acá, no estarías así.»",null,"Se arrepiente de haberte contado. Lo que dijo era una puerta, y la usaste para tener razón."],
+      ["«Gracias por contármelo. ¿Quieres contarme un poco? Si no, otro día. Aquí estoy.»","n4"],
+      ["«Imagínate yo, que he estado tan sola.»",null,"Él baja la mirada. Su momento se convirtió en el tuyo."]]},
+    n4:{say:"Te cuenta un poco. Antes de irse, dice: «En la casa sentía que todo lo que hacía estaba mal».", o:[
+      ["«Eso no es verdad. Yo siempre te apoyé.»",null,"Asiente, pero se va con la sensación de que no lo escuchaste. Defendiste tu versión."],
+      ["«No sabía que lo vivías así, y me duele. Quiero entenderlo. ¿Lo conversamos con calma otro día?»","endYes"]]},
+    endYes:{end:true, say:"Te mira distinto. «Sí, me gustaría.» Se despide con un abrazo. No resolvieron nada todavía, pero se abrió una conversación que hace tiempo estaba cerrada."}
+  };
+
+  var READY = ["Tengo claro qué quiero lograr: llevarme bien, no tener razón.","No llevo comparaciones con cómo era antes.","Sé hablar de lo concreto que me molesta sin culpar a quién es.","No voy a sacarle en cara lo que hice por él.","Estoy dispuesta a escuchar su recuerdo aunque yo recuerde distinto.","Si tengo que pedir perdón, lo haré sin «pero».","Si pone un límite, lo voy a respetar.","Tengo con quién hablar de lo que me duele a mí."];
+
+  /* ---------------- recorrido ---------------- */
+  var ROUTE = [];
+  for (var c=1; c<=NCH; c++){ ROUTE.push({go:"c"+c, done:function(c){ return function(){ return state.read[c]; }; }(c), label:"Seguir: capítulo "+c}); ROUTE.push({go:"p"+c, done:function(c){ return function(){ return state.pdone[c]; }; }(c), label:"Seguir: práctica del capítulo "+c}); }
+  ROUTE.push({go:"pf", done:function(){ return state.pdone.f; }, label:"Seguir: prueba final"});
+  ROUTE.push({go:"epilogo", done:function(){ return state.read[NCH+1]; }, label:"Seguir: epílogo"});
+
+  function tocRow(go, n, t, status){ return '<li><button type="button" data-go="'+go+'"><span class="n">'+n+'</span><span class="t">'+esc(t)+'</span><span class="lead"></span>'+(status||"")+'</button></li>'; }
+  function renderToc(){
+    $("#tocRead").innerHTML = CHAPTERS.map(function(t, i){ return tocRow("c"+(i+1), i+1, t, state.read[i+1] ? '<span class="s ok">leído</span>' : ""); }).join("") + tocRow("epilogo", "", "Epílogo", state.read[NCH+1] ? '<span class="s ok">leído</span>' : "");
+    var pr = CHAPTERS.map(function(t, i){ var n=i+1, st = state.pdone[n] ? '<span class="s ok">hecha</span>' : (state.step[n] ? '<span class="s">empezada</span>' : ""); return tocRow("p"+n, n, "Práctica: "+t, st); }).join("") +
+      tocRow("pf", "", "Prueba final", state.pdone.f ? '<span class="s ok">hecha</span>' : (state.step.f ? '<span class="s">empezada</span>' : ""));
+    $("#tocPractice").innerHTML = pr; $("#tocPractice2").innerHTML = pr;
+    var next = ROUTE.filter(function(r){ return !r.done(); })[0];
+    var sb = $("#startBtn");
+    if (!next){ sb.textContent = "Ver mi cuaderno"; sb.dataset.go = "cuaderno"; }
+    else if (next.go === "c1"){ sb.textContent = "Empezar"; sb.dataset.go = "c1"; }
+    else { sb.textContent = next.label; sb.dataset.go = next.go; }
+  }
+
+  /* ---------------- navegación ---------------- */
+  var first = true;
+  function show(name){
+    var view = name, pk = null;
+    var m = /^p([1-9]|f)$/.exec(name);
+    if (m && (m[1]==="f" || +m[1] <= NCH)){ view = "p"; pk = m[1]==="f" ? "f" : +m[1]; }
+    if (!document.querySelector('[data-view="'+view+'"]') || (view==="p" && pk===null)) { view = "inicio"; }
+    $$(".page").forEach(function(v){ v.hidden = v.dataset.view !== view; });
+    if (view==="inicio" || view==="practica") renderToc();
+    if (view==="p") renderPractice(pk);
+    if (view==="cuaderno") renderNotebook();
+    window.scrollTo(0,0);
+    if (!first){ var h = $('[data-view="'+view+'"] h1, [data-view="'+view+'"] h2'); if (h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); } }
+    first = false;
+  }
+  function go(n){ if (location.hash.slice(1)===n) show(n); else location.hash = n; }
+  window.addEventListener("hashchange", function(){ show(location.hash.slice(1)); });
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("[data-go]"); if (!b) return;
+    e.preventDefault();
+    if (b.dataset.read){ state.read[b.dataset.read] = true; save(); }
+    go(b.dataset.go);
+  });
+
+  /* ---------------- práctica ---------------- */
+  function itemsOf(n){ return n==="f" ? FINAL : P[n-1].items; }
+  function optHtml(text, i, extra){ return '<li><button class="opt" type="button" data-i="'+i+'"><span class="c"><svg class="y"><use href="#y"/></svg><svg class="x"><use href="#x"/></svg></span><span class="ot"><span>'+esc(text)+'</span>'+(extra||"")+'</span></button></li>'; }
+  function order(len, seed){ var h=0; for (var k=0;k<seed.length;k++) h=(h*31+seed.charCodeAt(k))>>>0; var a=[]; for (var i=0;i<len;i++) a.push(i); for (var j=len-1;j>0;j--){ h=(Math.imul(h,1103515245)+12345)>>>0; var r=(h>>>8)%(j+1), t=a[j]; a[j]=a[r]; a[r]=t; } return a; }
+  function clean(t){ return t.replace(/^(Así es|Sí|Exacto|Correcto|Muy bien)[.:]\s*/, ""); }
+
+  function renderPractice(n){
+    var items = itemsOf(n), total = items.length, s = Math.min(state.step[n] || 0, total);
+    var isF = n==="f";
+    $("#pHead").textContent = isF ? "Prueba final" : "Práctica del capítulo " + n;
+    var body = $("#pBody");
+    if (s === total){ finish(n); return; }
+    if (isF && s===0 && !state.step.f && !$("#pBody .fintro")){
+      body.innerHTML = '<header class="opener fintro"><h2>Prueba final</h2><p class="epigraph">Diez situaciones, de todos los capítulos, mezcladas.</p></header><div class="text"><p>En la vida real nadie avisa de qué capítulo es la frase que tienes al frente. Por eso aquí van todas revueltas. Al final te digo qué capítulos te conviene releer, según lo que te costó reconocer a la primera.</p></div><nav class="endnav"><button class="btn" type="button" id="fStart">Empezar la prueba</button></nav>';
+      $("#fStart").addEventListener("click", function(){ state.step.f = 0; state.started_f = true; body.innerHTML=""; renderStep(n, 0); });
+      return;
+    }
+    renderStep(n, s);
+  }
+
+  function renderStep(n, s){
+    var items = itemsOf(n), total = items.length, it = items[s], isF = n==="f";
+    var label = isF ? "Prueba final" : CHAPTERS[n-1];
+    var meta = '<p class="pr-meta">'+(it.recall ? 'Repaso del capítulo '+it.recall+', antes de empezar' : esc(label)+'. Paso '+(s+1)+' de '+total)+'</p><div class="dots" aria-hidden="true">'+items.map(function(_, i){ return '<i class="'+(i<=s?'on':'')+'"></i>'; }).join("")+'</div>';
+    var html = meta;
+    if (it.k==="mc"){
+      html += '<h2 class="pr-q">'+esc(it.q)+'</h2>' + (it.ctx ? '<p class="pr-ctx">'+esc(it.ctx)+'</p>' : '') +
+        '<ul class="opts">'+order(it.o.length, n+"-"+s).map(function(i){ return optHtml(it.o[i][0], i); }).join("")+'</ul>'+
+        '<p class="fb" hidden aria-live="polite"></p><div class="pr-next"><button class="btn" type="button" id="nextBtn" hidden>Siguiente</button></div>';
+    } else if (it.k==="gen"){
+      html += '<p class="gen-sit">'+esc(it.sit)+'</p><label class="pl" for="'+it.id+'">'+esc(it.ask)+'</label>'+
+        '<p class="hint">Sin corregir y sin pensarlo mucho. Nadie lo va a revisar: sirve para que después compares lo que te nace con otras formas de decirlo.</p>'+
+        '<div id="genWrite"><textarea class="lined short w" id="'+it.id+'" style="min-height:6.3rem"></textarea>'+
+        '<div class="pr-next"><button class="btn" type="button" id="genGo">Ya lo pensé</button><button class="link" type="button" id="genSkip">Prefiero no escribirlo</button></div></div>'+
+        '<div id="genReveal" hidden></div>';
+    } else if (it.k==="build"){
+      html += '<h2 class="pr-q">'+esc(it.lead)+'</h2><p class="hint">'+esc(it.hint)+'</p><div class="build">'+
+        it.fields.map(function(f){ return '<label class="step-l" for="'+f[0]+'">'+esc(f[1])+(f[2]?'<small>'+esc(f[2])+'</small>':'')+'</label><textarea class="lined short w" id="'+f[0]+'"></textarea>'; }).join("")+
+        '</div><div class="assembled" id="assembled" aria-live="polite"></div><div class="pr-next"><button class="btn" type="button" id="nextBtn">Guardar y seguir</button></div>';
+    } else if (it.k==="sim"){
+      html += '<h2 class="pr-q">Ensayo de una conversación</h2><p class="hint">Aquí las opciones equivocadas suenan amables. Elige lo que dirías; si algo no funciona, verás por qué.</p><div id="simLog"></div><div id="simNode"></div>';
+    }
+    $("#pBody").innerHTML = html;
+    bindStep(n, s, it);
+  }
+
+  function advance(n){ state.step[n] = (state.step[n]||0) + 1; save(); renderPractice(n); window.scrollTo(0,0); var h=$("#pBody h2, #pBody .gen-sit"); if(h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); } }
+
+  function bindStep(n, s, it){
+    var key = n+"-"+s;
+    if (it.k==="mc"){
+      var opts = $$("#pBody .opt"), byI = {}, fb = $("#pBody .fb"), nb = $("#nextBtn");
+      opts.forEach(function(b){ byI[b.dataset.i] = b; });
+      var pick = function(i, user){
+        var o = it.o[i], ok = o[1]===1;
+        if (user && state.first[key]==null){ state.first[key] = ok; save(); }
+        byI[i].classList.add(ok ? "right" : "wrong");
+        fb.hidden = false; fb.className = "fb " + (ok ? "good" : "bad");
+        fb.innerHTML = "<b>"+(ok ? "Así es" : "Piénsalo otra vez")+"</b>"+esc(ok ? clean(o[2]) : o[2]);
+        if (ok){ opts.forEach(function(x){ x.disabled = true; }); nb.hidden = false; if (user){ nb.focus(); state.mc[key] = i; save(); } }
+      };
+      opts.forEach(function(b){ b.addEventListener("click", function(){ pick(+b.dataset.i, true); }); });
+      if (state.mc[key] != null) pick(state.mc[key], false);
+      nb.addEventListener("click", function(){ advance(n); });
+    }
+    if (it.k==="gen"){
+      bindWriting();
+      var reveal = function(){ $("#genWrite").hidden = true; renderGen(n, s, it); };
+      $("#genGo").addEventListener("click", reveal);
+      $("#genSkip").addEventListener("click", reveal);
+      if (state.gen[key] != null) reveal();
+    }
+    if (it.k==="build"){
+      bindWriting();
+      $("#nextBtn").addEventListener("click", function(){ advance(n); });
+      var as = function(){ assemble(it); }; as(); $$("#pBody .w").forEach(function(t){ t.addEventListener("input", as); });
+    }
+    if (it.k==="sim") simStart(n);
+  }
+
+  function renderGen(n, s, it){
+    var key = n+"-"+s, mine = (state.w[it.id]||"").trim(), box = $("#genReveal");
+    var html = mine ? '<div class="mine"><span>Lo que te nació decir</span>'+esc(mine)+'</div>' : '';
+    html += '<p class="pr-q" style="font-size:1.25rem">'+(mine ? '¿A cuál de estas se parece más lo que escribiste?' : '¿Cuál se parece más a lo que te nacería decir?')+'</p>'+
+      '<p class="hint">Sé honesta: casi todas sentimos el impulso de alguna de las primeras. No es un examen.</p>'+
+      '<ul class="opts gen-opts">'+it.o.map(function(o, i){ return optHtml(o[0], i, '<span class="heard-line'+(o[1]?' good':'')+'" hidden>'+(o[1]?'Lo que tu hijo escucha: ':'Lo que tu hijo escucha: ')+esc(o[2])+'</span>'); }).join("")+'</ul>'+
+      '<div id="genAfter" hidden></div>';
+    box.innerHTML = html; box.hidden = false;
+    var opts = $$(".opt", box);
+    var choose = function(i, user){
+      opts.forEach(function(b){ b.disabled = true; });
+      opts[i].classList.add("chosen");
+      $$(".heard-line", box).forEach(function(h){ h.hidden = false; });
+      var o = it.o[i], after = $("#genAfter");
+      var intro = o[1] ? '<p class="fb good"><b>Esa versión acerca</b>Dices lo que sientes o necesitas, y le dejas espacio a él.</p>'
+                       : '<p class="fb"><b>Mira lo que escucha tu hijo con cada una</b>La tuya está marcada. No se trata de culparte: son frases que casi todas aprendimos. Lo importante es notar el efecto.</p>';
+      after.innerHTML = intro + '<h3 class="alts-h">Otras formas de decirlo</h3>' + it.alts.map(function(a){ return '<p class="say">'+esc(a)+'</p>'; }).join("") +
+        '<details class="model" id="revBox"'+((state.w[it.id+"r"]||"").trim()?' open':'')+'><summary>Quiero escribir cómo lo diría ahora</summary><textarea class="lined short w" id="'+it.id+'r" style="min-height:6.3rem"></textarea></details>'+
+        '<div class="pr-next"><button class="btn" type="button" id="nextBtn">Siguiente</button></div>';
+      after.hidden = false;
+      bindWriting();
+      $("#nextBtn").addEventListener("click", function(){ advance(n); });
+      if (user){ state.gen[key] = i; save(); after.scrollIntoView({behavior:"smooth", block:"nearest"}); }
+    };
+    opts.forEach(function(b, i){ b.addEventListener("click", function(){ choose(i, true); }); });
+    if (state.gen[key] != null) choose(state.gen[key], false);
+  }
+
+  function finish(n){
+    var body = $("#pBody"), isF = n==="f";
+    state.pdone[n] = true; save();
+    if (isF){
+      var right = 0, miss = {};
+      FINAL.forEach(function(it, i){ var f = state.first["f-"+i]; if (f) right++; else if (f===false) miss[it.ch] = true; });
+      var chs = Object.keys(miss).map(Number).sort(function(a,b){ return a-b; });
+      body.innerHTML = '<header class="opener"><h2>Terminaste la prueba</h2><p class="epigraph">Reconociste '+right+' de '+FINAL.length+' a la primera.</p></header>'+
+        '<div class="text">'+(chs.length ? '<p>Te conviene releer, con calma:</p><ul>'+chs.map(function(c){ return '<li><button class="link" type="button" data-go="c'+c+'" style="padding:4px 0;min-height:40px">Capítulo '+c+'. '+esc(CHAPTERS[c-1])+'</button></li>'; }).join("")+'</ul><p>No es una nota. Es una pista de dónde mirar.</p>' : '<p>Reconociste todo a la primera. Lo que queda es lo más difícil: hacerlo en una conversación real, con el corazón acelerado. Para eso, vuelve a los capítulos cuando lo necesites.</p>')+'</div>'+
+        '<nav class="endnav"><button class="btn" type="button" data-go="epilogo">Leer el epílogo</button><button class="link" type="button" id="redo">Repetir la prueba</button></nav>';
+    } else {
+      body.innerHTML = '<header class="opener"><h2>'+esc(CHAPTERS[n-1])+'</h2><p class="epigraph">Terminaste esta práctica.</p></header>'+
+        '<div class="keep" style="margin-top:0"><span>Para recordar</span><p>'+esc(KEEP[n-1])+'</p></div>'+
+        (n<NCH ? '<p class="aside">Si puedes, deja el capítulo siguiente para mañana. Al volver, empezarás con una pregunta corta de repaso: recordar algo con un día de distancia lo fija mucho mejor.</p>' : '')+
+        '<nav class="endnav">'+(n<NCH ? '<button class="btn" type="button" data-go="c'+(n+1)+'">Seguir con el capítulo '+(n+1)+'</button>' : '<button class="btn" type="button" data-go="pf">Ir a la prueba final</button>')+
+        '<button class="link" type="button" id="redo">Repetir esta práctica</button><button class="link" type="button" data-go="c'+n+'">Releer el capítulo '+n+'</button></nav>';
+    }
+    $("#redo").addEventListener("click", function(){
+      state.step[n]=0; itemsOf(n).forEach(function(_, i){ delete state.mc[n+"-"+i]; delete state.gen[n+"-"+i]; delete state.first[n+"-"+i]; });
+      save(); renderStep(n, 0); window.scrollTo(0,0);
+    });
+  }
+
+  function bindWriting(){
+    $$("#pBody .w").forEach(function(el){
+      if (el.dataset.bound) return; el.dataset.bound = "1";
+      if (state.w[el.id]) el.value = state.w[el.id];
+      el.addEventListener("input", function(){ state.w[el.id] = el.value; save(); });
+    });
+  }
+  function assemble(it){
+    var v = it.fields.map(function(f){ var e=document.getElementById(f[0]); return e ? e.value.trim() : ""; });
+    var a = $("#assembled"); if (!a) return;
+    a.innerHTML = v.join("") ? esc(v.filter(Boolean).join(" ")) : '<span class="ph">A medida que escribas, aquí vas a leer tu acuerdo completo, como lo dirías.</span>';
+  }
+  function simStart(n){ $("#simLog").innerHTML = ""; simNode("start", n); }
+  function simNode(id, n){
+    var node = SIM[id], log = $("#simLog"), box = $("#simNode");
+    log.insertAdjacentHTML("beforeend", '<p class="scene-line">'+esc(node.say)+'</p>');
+    if (node.end){
+      box.innerHTML = '<div class="pr-next"><button class="btn" type="button" id="nextBtn">Siguiente</button><button class="link" type="button" id="simAgain">Ensayar otro camino</button></div>';
+      $("#nextBtn").addEventListener("click", function(){ advance(n); });
+      $("#simAgain").addEventListener("click", function(){ simStart(n); });
+      return;
+    }
+    box.innerHTML = '<ul class="opts">'+node.o.map(function(o, i){ return optHtml(o[0], i); }).join("")+'</ul><p class="fb" hidden aria-live="polite"></p>';
+    $$(".opt", box).forEach(function(b){ b.addEventListener("click", function(){
+      var o = node.o[b.dataset.i], fb = $(".fb", box);
+      if (!o[1]){ b.classList.add("wrong"); fb.hidden=false; fb.className="fb bad"; fb.innerHTML = "<b>Mira lo que pasa</b>"+esc(o[2])+" Elige otra opción."; return; }
+      log.insertAdjacentHTML("beforeend", '<p class="said">'+esc(o[0])+'</p>');
+      simNode(o[1], n);
+    }); });
+  }
+
+  /* ---------------- cuaderno ---------------- */
+  function entries(){
+    var out = [];
+    P.forEach(function(set){ set.items.forEach(function(it){
+      if (it.k==="gen"){
+        var a = (state.w[it.id]||"").trim(), b = (state.w[it.id+"r"]||"").trim();
+        if (a || b) out.push({t:it.title, v:(a ? "Lo primero que me nació: " + a : "") + (a && b ? "\n" : "") + (b ? "Cómo lo diría ahora: " + b : "")});
+      }
+      if (it.k==="build"){ var v = it.fields.map(function(f){ return (state.w[f[0]]||"").trim(); }).filter(Boolean); if (v.length) out.push({t:it.title, v:v.join(" ")}); }
+    }); });
+    return out;
+  }
+  function renderNotebook(){
+    var e = entries();
+    $("#notebook").innerHTML = e.length ? e.map(function(x){ return '<div class="entry"><h4>'+esc(x.t)+'</h4><p>'+esc(x.v)+'</p></div>'; }).join("") :
+      '<p class="hint" style="margin-top:0">Todavía no hay nada aquí. Lo que escribas en las prácticas, lo primero que te nació y cómo lo dirías ahora, aparecerá en este lugar, para que veas tu propio cambio.</p>';
+    $("#copyAll").hidden = !e.length;
+    $("#ready").innerHTML = READY.map(function(r, i){ return '<label class="check" for="r'+i+'"><input type="checkbox" id="r'+i+'" data-i="'+i+'"'+(state.ready[i]?" checked":"")+'><span>'+esc(r)+'</span></label>'; }).join("");
+    $$("#ready input").forEach(function(c){ c.addEventListener("change", function(){ state.ready[c.dataset.i] = c.checked; save(); }); });
+  }
+  $("#copyAll").addEventListener("click", function(){
+    var text = "Mi cuaderno. Seguir siendo su casa\n\n" + entries().map(function(x){ return x.t+"\n"+x.v; }).join("\n\n");
+    function fallback(){ var ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); toast("Copiado. Ya puedes pegarlo donde quieras."); }catch(e){ toast("No se pudo copiar. Mantén presionado el texto para copiarlo."); } ta.remove(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ toast("Copiado. Ya puedes pegarlo donde quieras."); }, fallback); else fallback();
+  });
+  $("#resetAll").addEventListener("click", function(){ $("#resetConfirm").hidden = false; });
+  $("#resetNo").addEventListener("click", function(){ $("#resetConfirm").hidden = true; });
+  $("#resetYes").addEventListener("click", function(){ try{ localStorage.removeItem(KEY); }catch(e){} location.hash = "inicio"; location.reload(); });
+
+  function copyText(text, okMsg){
+    function fallback(){ var ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); toast(okMsg); }catch(e){ toast("No se pudo copiar. Inténtalo de nuevo."); } ta.remove(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, fallback); else fallback();
+  }
+  $("#bkCopy").addEventListener("click", function(){
+    var code = "SSC1:" + btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+    copyText("Mi respaldo de «Seguir siendo su casa». Para recuperarlo, pégalo en Mi cuaderno > Recuperar mi avance.\n\n" + code, "Código copiado. Pégalo en un mensaje para ti misma.");
+  });
+  $("#bkRestore").addEventListener("click", function(){
+    var raw = $("#bkIn").value, m = /SSC1:([A-Za-z0-9+\/=]+)/.exec(raw.replace(/\s+/g, "")), msg = $("#bkMsg");
+    msg.hidden = false;
+    if (!m){ msg.textContent = "Ese texto no parece un código de respaldo. Copia el mensaje completo que te mandaste y pégalo de nuevo."; return; }
+    try{
+      var data = JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+      for (var k in state) if (data[k] && typeof data[k]==="object") state[k] = data[k];
+      saveNow();
+      msg.textContent = "Listo, recuperé tu avance.";
+      setTimeout(function(){ location.hash = "inicio"; location.reload(); }, 900);
+    }catch(e){ msg.textContent = "El código está incompleto. Copia el mensaje completo y pégalo de nuevo."; }
+  });
+
+  renderToc();
+  show(location.hash.slice(1) || "inicio");
+})();
+</script>
+</body>
+</html>
